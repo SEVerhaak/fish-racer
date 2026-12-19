@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "castle"
+display_name = "Castle"
+category = 2
+shape = 5
+size = Vector3(2.4, 2.6, 1.6)
+primary_color = Color(0.72, 0.68, 0.6, 1)
+secondary_color = Color(0.7, 0.25, 0.18, 1)
+variants = 1
+scale_variation = 0.0
+sink = 0.03
+sway = 0.0
+solid = true
+hideable = false

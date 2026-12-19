@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Male"
+weight = 1
+back_color = Color(0.14, 0.19, 0.3, 1)
+side_color = Color(0.22, 0.3, 0.42, 1)
+belly_color = Color(0.95, 0.42, 0.15, 1)
+belly_line = -0.5
+spot_color = Color(0.96, 0.86, 0.55, 1)
+spot_density = 60
+spot_size = 0.33
+spot_v_min = -0.4
+spot_v_max = 1
+fin_color = Color(0.96, 0.46, 0.15, 1)
+fin_band_color = Color(0.05, 0.05, 0.06, 1)
+fin_band_count = 2
+sheen = 0.5
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Female"
+weight = 0.7
+back_color = Color(0.3, 0.32, 0.3, 1)
+side_color = Color(0.4, 0.42, 0.38, 1)
+belly_color = Color(0.86, 0.72, 0.52, 1)
+belly_line = -0.5
+spot_color = Color(0.85, 0.8, 0.65, 1)
+spot_density = 60
+spot_size = 0.3
+spot_v_min = -0.4
+spot_v_max = 1
+fin_color = Color(0.86, 0.6, 0.35, 1)
+fin_band_color = Color(0.1, 0.1, 0.1, 0.7)
+fin_band_count = 2
+
+[resource]
+script = ExtResource("1_species")
+id = "celestial_pearl_danio"
+display_name = "Celestial Pearl Danio"
+group = 0
+length = 0.3
+body_height = 0.1
+body_width = 0.05
+tail_size = 0.28
+tail_spread = 1
+dorsal_size = 0.6
+anal_size = 0.45
+cruise_speed = 0.9
+max_speed = 3
+acceleration = 3.5
+turn_rate = 3
+max_pitch_deg = 35
+activity = 0.7
+preferred_depth_min = 0.15
+preferred_depth_max = 0.6
+swim_amplitude = 0.09
+tail_beat_rate = 3.4
+wave_count = 0.9
+schooling = 0.6
+shyness = 0.6
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

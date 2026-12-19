@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Red"
+weight = 1.2
+back_color = Color(0.75, 0.12, 0.08, 1)
+side_color = Color(0.92, 0.22, 0.1, 1)
+belly_color = Color(0.98, 0.55, 0.35, 1)
+fin_color = Color(0.9, 0.25, 0.12, 1)
+sheen = 0.5
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Sunset"
+weight = 1
+back_color = Color(0.95, 0.65, 0.15, 1)
+side_color = Color(1, 0.82, 0.25, 1)
+belly_color = Color(1, 0.92, 0.6, 1)
+rear_color = Color(0.95, 0.35, 0.12, 1)
+rear_start = 0.55
+tail_color = Color(0.95, 0.35, 0.12, 1)
+fin_color = Color(1, 0.75, 0.25, 1)
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Mickey Mouse"
+weight = 1
+back_color = Color(0.95, 0.7, 0.2, 1)
+side_color = Color(1, 0.85, 0.3, 1)
+belly_color = Color(1, 0.95, 0.7, 1)
+patch_color = Color(0.05, 0.05, 0.05, 1)
+patch_center = Vector2(0.95, 0)
+patch_size = Vector2(0.05, 0.28)
+patch2_color = Color(0.05, 0.05, 0.05, 1)
+patch2_center = Vector2(0.93, 0.55)
+patch2_size = Vector2(0.04, 0.2)
+fin_color = Color(1, 0.8, 0.3, 1)
+
+[sub_resource type="Resource" id="Pattern_3"]
+script = ExtResource("2_pattern")
+morph_name = "Blue Coral"
+weight = 0.7
+back_color = Color(0.3, 0.45, 0.6, 1)
+side_color = Color(0.55, 0.7, 0.8, 1)
+belly_color = Color(0.85, 0.9, 0.9, 1)
+fin_color = Color(0.6, 0.7, 0.8, 1)
+sheen = 0.6
+
+[sub_resource type="Resource" id="Pattern_4"]
+script = ExtResource("2_pattern")
+morph_name = "Tuxedo"
+weight = 0.7
+back_color = Color(0.8, 0.15, 0.08, 1)
+side_color = Color(0.92, 0.25, 0.12, 1)
+belly_color = Color(0.98, 0.6, 0.4, 1)
+rear_color = Color(0.06, 0.05, 0.05, 1)
+rear_start = 0.4
+tail_color = Color(0.9, 0.2, 0.1, 1)
+fin_color = Color(0.9, 0.25, 0.12, 1)
+
+[resource]
+script = ExtResource("1_species")
+id = "platy"
+display_name = "Platy"
+group = 1
+length = 0.55
+body_height = 0.24
+body_width = 0.11
+tail_size = 0.24
+tail_shape = 1
+tail_spread = 1.1
+dorsal_size = 0.5
+dorsal_start = 0.4
+dorsal_end = 0.75
+anal_size = 0.25
+cruise_speed = 0.9
+max_speed = 3.2
+acceleration = 3.2
+turn_rate = 2.8
+max_pitch_deg = 32
+activity = 0.6
+preferred_depth_min = 0.35
+preferred_depth_max = 0.85
+swim_amplitude = 0.09
+tail_beat_rate = 2.6
+wave_count = 0.9
+schooling = 0.2
+shyness = 0.15
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2"), SubResource("Pattern_3"), SubResource("Pattern_4")])

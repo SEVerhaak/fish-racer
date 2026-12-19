@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Male"
+weight = 1
+back_color = Color(0.55, 0.1, 0.08, 1)
+side_color = Color(0.86, 0.15, 0.12, 1)
+belly_color = Color(0.95, 0.42, 0.32, 1)
+stripe_color = Color(0.3, 0.06, 0.05, 0.7)
+stripe_v = 0.05
+stripe_width = 0.1
+fin_color = Color(0.86, 0.15, 0.12, 1)
+sheen = 0.5
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Female"
+weight = 1
+back_color = Color(0.55, 0.45, 0.32, 1)
+side_color = Color(0.8, 0.65, 0.48, 1)
+belly_color = Color(0.95, 0.88, 0.75, 1)
+stripe_color = Color(0.35, 0.25, 0.15, 0.8)
+stripe_v = 0.05
+stripe_width = 0.1
+fin_color = Color(0.9, 0.62, 0.45, 1)
+
+[resource]
+script = ExtResource("1_species")
+id = "cherry_barb"
+display_name = "Cherry Barb"
+group = 0
+length = 0.5
+body_height = 0.2
+body_width = 0.09
+tail_size = 0.28
+tail_spread = 1
+dorsal_size = 0.5
+anal_size = 0.3
+cruise_speed = 1
+max_speed = 3.5
+acceleration = 3.5
+turn_rate = 3
+max_pitch_deg = 35
+activity = 0.65
+preferred_depth_min = 0.25
+preferred_depth_max = 0.7
+swim_amplitude = 0.09
+tail_beat_rate = 3
+wave_count = 0.9
+schooling = 0.6
+shyness = 0.35
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

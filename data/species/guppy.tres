@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Red Tail"
+weight = 1
+back_color = Color(0.5, 0.55, 0.5, 1)
+side_color = Color(0.76, 0.76, 0.7, 1)
+belly_color = Color(0.93, 0.9, 0.85, 1)
+patch_color = Color(0.3, 0.72, 0.8, 0.7)
+patch_center = Vector2(0.6, 0.1)
+patch_size = Vector2(0.2, 0.5)
+tail_color = Color(0.92, 0.14, 0.14, 1)
+fin_color = Color(0.92, 0.2, 0.2, 1)
+fin_edge_color = Color(1, 0.5, 0.4, 0.6)
+sheen = 0.6
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Blue Grass"
+weight = 1
+back_color = Color(0.5, 0.56, 0.62, 1)
+side_color = Color(0.66, 0.7, 0.76, 1)
+belly_color = Color(0.9, 0.9, 0.88, 1)
+rear_color = Color(0.2, 0.35, 0.78, 0.7)
+rear_start = 0.55
+tail_color = Color(0.25, 0.45, 0.92, 1)
+fin_color = Color(0.3, 0.5, 0.9, 1)
+spot_color = Color(0.06, 0.08, 0.24, 1)
+spot_density = 45
+spot_size = 0.3
+spots_on_body = false
+spots_on_fins = 1
+sheen = 0.6
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Leopard"
+weight = 1
+back_color = Color(0.7, 0.65, 0.35, 1)
+side_color = Color(0.86, 0.8, 0.5, 1)
+belly_color = Color(0.94, 0.9, 0.75, 1)
+spot_color = Color(0.05, 0.05, 0.05, 1)
+spot_density = 40
+spot_size = 0.32
+spot_v_min = -0.3
+spot_start = 0.4
+spots_on_fins = 1
+tail_color = Color(0.96, 0.8, 0.2, 1)
+fin_color = Color(0.96, 0.8, 0.25, 1)
+
+[sub_resource type="Resource" id="Pattern_3"]
+script = ExtResource("2_pattern")
+morph_name = "Tuxedo"
+weight = 1
+back_color = Color(0.62, 0.6, 0.55, 1)
+side_color = Color(0.78, 0.75, 0.68, 1)
+belly_color = Color(0.93, 0.9, 0.85, 1)
+rear_color = Color(0.05, 0.05, 0.07, 1)
+rear_start = 0.5
+tail_color = Color(0.98, 0.85, 0.2, 1)
+fin_color = Color(0.98, 0.85, 0.25, 1)
+
+[sub_resource type="Resource" id="Pattern_4"]
+script = ExtResource("2_pattern")
+morph_name = "Neon Blue"
+weight = 1
+back_color = Color(0.3, 0.52, 0.8, 1)
+side_color = Color(0.4, 0.72, 0.95, 1)
+belly_color = Color(0.88, 0.92, 0.95, 1)
+stripe_color = Color(0.3, 0.86, 1, 1)
+stripe_v = 0.1
+stripe_width = 0.35
+stripe_start = 0.3
+stripe_end = 1.02
+stripe_glow = 0.6
+tail_color = Color(0.12, 0.38, 0.95, 1)
+fin_color = Color(0.2, 0.45, 0.95, 1)
+fin_edge_color = Color(0.7, 0.9, 1, 0.6)
+sheen = 0.7
+
+[sub_resource type="Resource" id="Pattern_5"]
+script = ExtResource("2_pattern")
+morph_name = "Koi"
+weight = 0.6
+back_color = Color(0.95, 0.92, 0.88, 1)
+side_color = Color(0.97, 0.95, 0.9, 1)
+belly_color = Color(1, 0.98, 0.95, 1)
+head_color = Color(0.92, 0.15, 0.1, 1)
+head_end = 0.3
+tail_color = Color(0.92, 0.15, 0.1, 1)
+fin_color = Color(0.95, 0.9, 0.88, 1)
+
+[resource]
+script = ExtResource("1_species")
+id = "guppy"
+display_name = "Guppy"
+group = 1
+length = 0.55
+body_height = 0.15
+body_width = 0.08
+tail_size = 0.42
+tail_shape = 1
+tail_spread = 2.4
+dorsal_size = 1
+dorsal_start = 0.5
+dorsal_end = 0.85
+anal_size = 0.25
+size_variation = 0.12
+cruise_speed = 1
+max_speed = 3.2
+acceleration = 3.2
+turn_rate = 2.8
+max_pitch_deg = 32
+activity = 0.8
+preferred_depth_min = 0.6
+preferred_depth_max = 0.95
+swim_amplitude = 0.1
+tail_beat_rate = 3.2
+wave_count = 0.9
+schooling = 0.35
+shyness = 0.1
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2"), SubResource("Pattern_3"), SubResource("Pattern_4"), SubResource("Pattern_5")])

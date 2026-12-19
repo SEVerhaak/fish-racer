@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "clay_pot"
+display_name = "Clay Pot"
+category = 2
+shape = 6
+size = Vector3(1.6, 1.2, 1.8)
+primary_color = Color(0.75, 0.42, 0.26, 1)
+secondary_color = Color(0.55, 0.3, 0.2, 1)
+variants = 1
+scale_variation = 0.1
+sink = 0.05
+sway = 0.0
+solid = true
+hideable = true
+collision = 1
+hide_spot = Vector3(0, 0.55, 0.15)
+hide_entry = Vector3(0, 0.55, 1.25)
+hide_radius = 0.15

@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Bronze"
+weight = 1
+back_color = Color(0.36, 0.3, 0.2, 1)
+side_color = Color(0.62, 0.5, 0.32, 1)
+belly_color = Color(0.88, 0.8, 0.66, 1)
+patch_color = Color(0.32, 0.5, 0.4, 0.35)
+patch_center = Vector2(0.5, 0.15)
+patch_size = Vector2(0.3, 0.4)
+fin_color = Color(0.66, 0.56, 0.42, 1)
+sheen = 0.6
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Panda"
+weight = 1
+back_color = Color(0.95, 0.92, 0.88, 1)
+side_color = Color(0.96, 0.94, 0.9, 1)
+belly_color = Color(0.99, 0.98, 0.96, 1)
+patch_color = Color(0.05, 0.05, 0.05, 1)
+patch_center = Vector2(0.15, 0.25)
+patch_size = Vector2(0.07, 0.9)
+patch2_color = Color(0.05, 0.05, 0.05, 1)
+patch2_center = Vector2(0.95, 0)
+patch2_size = Vector2(0.08, 0.65)
+fin_color = Color(0.9, 0.9, 0.88, 1)
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Peppered"
+weight = 1
+back_color = Color(0.45, 0.45, 0.42, 1)
+side_color = Color(0.65, 0.65, 0.6, 1)
+belly_color = Color(0.88, 0.85, 0.75, 1)
+mottle_color = Color(0.15, 0.15, 0.13, 1)
+mottle_scale = 14
+mottle_amount = 0.45
+fin_color = Color(0.72, 0.7, 0.64, 1)
+spot_color = Color(0.15, 0.15, 0.13, 1)
+spot_density = 40
+spot_size = 0.25
+spots_on_body = false
+spots_on_fins = 0.8
+
+[sub_resource type="Resource" id="Pattern_3"]
+script = ExtResource("2_pattern")
+morph_name = "Sterbai"
+weight = 0.6
+back_color = Color(0.18, 0.2, 0.24, 1)
+side_color = Color(0.24, 0.26, 0.3, 1)
+belly_color = Color(0.8, 0.78, 0.72, 1)
+spot_color = Color(0.94, 0.93, 0.88, 1)
+spot_density = 36
+spot_size = 0.3
+spots_on_fins = 0.6
+fin_color = Color(0.3, 0.32, 0.35, 1)
+
+[sub_resource type="Resource" id="Pattern_4"]
+script = ExtResource("2_pattern")
+morph_name = "Albino"
+weight = 0.4
+back_color = Color(0.98, 0.88, 0.82, 1)
+side_color = Color(1, 0.93, 0.88, 1)
+belly_color = Color(1, 0.98, 0.95, 1)
+eye_color = Color(0.75, 0.1, 0.12, 1)
+fin_color = Color(0.98, 0.9, 0.85, 1)
+
+[resource]
+script = ExtResource("1_species")
+id = "corydoras"
+display_name = "Corydoras"
+group = 2
+length = 0.6
+body_height = 0.25
+body_width = 0.18
+tail_size = 0.25
+tail_spread = 0.9
+dorsal_size = 0.6
+anal_size = 0.2
+size_variation = 0.1
+cruise_speed = 0.6
+max_speed = 2
+acceleration = 2
+turn_rate = 2
+max_pitch_deg = 20
+activity = 0.4
+preferred_depth_min = 0
+preferred_depth_max = 0.12
+swim_amplitude = 0.07
+tail_beat_rate = 2.5
+wave_count = 0.8
+schooling = 0.6
+shyness = 0.6
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2"), SubResource("Pattern_3"), SubResource("Pattern_4")])

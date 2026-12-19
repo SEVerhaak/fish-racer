@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Common"
+weight = 1
+back_color = Color(0.27, 0.23, 0.17, 1)
+side_color = Color(0.32, 0.28, 0.21, 1)
+belly_color = Color(0.45, 0.4, 0.32, 1)
+spot_color = Color(0.76, 0.7, 0.55, 1)
+spot_density = 18
+spot_size = 0.22
+spots_on_fins = 1
+fin_color = Color(0.3, 0.26, 0.2, 1)
+sheen = 0.2
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Albino"
+weight = 0.5
+back_color = Color(0.98, 0.85, 0.65, 1)
+side_color = Color(1, 0.9, 0.72, 1)
+belly_color = Color(1, 0.95, 0.85, 1)
+eye_color = Color(0.75, 0.1, 0.12, 1)
+fin_color = Color(0.98, 0.88, 0.7, 1)
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Calico"
+weight = 0.3
+back_color = Color(0.85, 0.5, 0.2, 1)
+side_color = Color(0.9, 0.56, 0.22, 1)
+belly_color = Color(0.95, 0.75, 0.5, 1)
+mottle_color = Color(0.08, 0.06, 0.05, 1)
+mottle_scale = 6
+mottle_amount = 0.45
+fin_color = Color(0.85, 0.55, 0.25, 1)
+
+[sub_resource type="Resource" id="Pattern_3"]
+script = ExtResource("2_pattern")
+morph_name = "Super Red"
+weight = 0.3
+back_color = Color(0.88, 0.33, 0.14, 1)
+side_color = Color(0.95, 0.45, 0.2, 1)
+belly_color = Color(0.98, 0.6, 0.35, 1)
+fin_color = Color(0.9, 0.4, 0.15, 1)
+
+[resource]
+script = ExtResource("1_species")
+id = "bristlenose_pleco"
+display_name = "Bristlenose Pleco"
+group = 2
+length = 1.1
+body_height = 0.24
+body_width = 0.34
+tail_size = 0.2
+tail_spread = 0.9
+dorsal_size = 0.7
+anal_size = 0.15
+size_variation = 0.12
+cruise_speed = 0.45
+max_speed = 1.8
+acceleration = 1.5
+turn_rate = 1.5
+max_pitch_deg = 15
+activity = 0.25
+preferred_depth_min = 0
+preferred_depth_max = 0.06
+swim_amplitude = 0.05
+tail_beat_rate = 1.6
+wave_count = 0.7
+schooling = 0
+shyness = 0.75
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2"), SubResource("Pattern_3")])

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "java_fern"
+display_name = "Java Fern"
+category = 1
+shape = 10
+size = Vector3(1.4, 1.8, 1.4)
+primary_color = Color(0.2, 0.46, 0.2, 1)
+secondary_color = Color(0.08, 0.26, 0.1, 1)
+variants = 4
+scale_variation = 0.15
+sink = 0.0
+sway = 0.12
+solid = false
+hideable = true
+hide_spot = Vector3(0, 0.55, 0)
+hide_radius = 0.4

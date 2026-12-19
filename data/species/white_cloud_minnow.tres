@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+back_color = Color(0.45, 0.4, 0.3, 1)
+side_color = Color(0.65, 0.58, 0.45, 1)
+belly_color = Color(0.93, 0.89, 0.8, 1)
+stripe_color = Color(0.96, 0.8, 0.45, 1)
+stripe_v = 0.1
+stripe_width = 0.07
+stripe_start = 0.15
+stripe_end = 1
+stripe_glow = 0.4
+stripe2_color = Color(0.2, 0.18, 0.15, 1)
+stripe2_v = -0.04
+stripe2_width = 0.06
+stripe2_start = 0.25
+stripe2_end = 1
+fin_color = Color(0.9, 0.25, 0.15, 1)
+fin_edge_color = Color(0.98, 0.95, 0.9, 1)
+fin_edge_start = 0.75
+sheen = 0.5
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Gold"
+weight = 0.4
+back_color = Color(0.8, 0.62, 0.35, 1)
+side_color = Color(0.92, 0.78, 0.5, 1)
+belly_color = Color(0.97, 0.92, 0.82, 1)
+stripe_color = Color(0.98, 0.88, 0.6, 1)
+stripe_v = 0.1
+stripe_width = 0.07
+stripe_start = 0.15
+stripe_end = 1
+stripe_glow = 0.3
+fin_color = Color(0.95, 0.45, 0.2, 1)
+fin_edge_color = Color(0.98, 0.95, 0.9, 1)
+fin_edge_start = 0.75
+
+[resource]
+script = ExtResource("1_species")
+id = "white_cloud_minnow"
+display_name = "White Cloud Minnow"
+group = 0
+length = 0.45
+body_height = 0.12
+body_width = 0.07
+tail_size = 0.3
+tail_spread = 1.1
+dorsal_size = 0.6
+anal_size = 0.45
+cruise_speed = 1.2
+max_speed = 3.8
+acceleration = 3.5
+turn_rate = 3
+max_pitch_deg = 35
+activity = 0.8
+preferred_depth_min = 0.45
+preferred_depth_max = 0.9
+swim_amplitude = 0.09
+tail_beat_rate = 3.4
+wave_count = 0.9
+schooling = 0.65
+shyness = 0.2
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

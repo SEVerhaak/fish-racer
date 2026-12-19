@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+back_color = Color(0.55, 0.55, 0.45, 1)
+side_color = Color(0.86, 0.82, 0.65, 1)
+belly_color = Color(0.93, 0.9, 0.82, 1)
+band_color = Color(0.14, 0.2, 0.55, 1)
+band_count = 5
+band_width = 0.42
+band_start = 0.12
+band_end = 1.02
+band_horizontal = true
+band_on_tail = true
+fin_color = Color(0.86, 0.86, 0.8, 1)
+sheen = 0.6
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Golden"
+weight = 0.5
+back_color = Color(0.88, 0.8, 0.55, 1)
+side_color = Color(0.96, 0.9, 0.68, 1)
+belly_color = Color(0.98, 0.95, 0.85, 1)
+band_color = Color(0.86, 0.64, 0.34, 1)
+band_count = 5
+band_width = 0.42
+band_start = 0.12
+band_end = 1.02
+band_horizontal = true
+band_on_tail = true
+fin_color = Color(0.95, 0.9, 0.75, 1)
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Leopard"
+weight = 0.4
+back_color = Color(0.55, 0.55, 0.45, 1)
+side_color = Color(0.86, 0.82, 0.65, 1)
+belly_color = Color(0.93, 0.9, 0.82, 1)
+spot_color = Color(0.14, 0.2, 0.45, 1)
+spot_density = 45
+spot_size = 0.32
+spot_v_min = -0.5
+spots_on_fins = 0.5
+fin_color = Color(0.86, 0.86, 0.8, 1)
+
+[resource]
+script = ExtResource("1_species")
+id = "zebra_danio"
+display_name = "Zebra Danio"
+group = 0
+length = 0.55
+body_height = 0.13
+body_width = 0.08
+tail_size = 0.28
+tail_spread = 1.2
+dorsal_size = 0.4
+dorsal_start = 0.45
+dorsal_end = 0.7
+anal_size = 0.35
+cruise_speed = 1.8
+max_speed = 5
+acceleration = 5
+turn_rate = 3.5
+max_pitch_deg = 35
+activity = 0.95
+preferred_depth_min = 0.55
+preferred_depth_max = 0.95
+swim_amplitude = 0.09
+tail_beat_rate = 3.6
+wave_count = 0.9
+schooling = 0.7
+shyness = 0.1
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2")])

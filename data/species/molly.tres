@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Black"
+weight = 1.2
+back_color = Color(0.05, 0.05, 0.06, 1)
+side_color = Color(0.07, 0.07, 0.08, 1)
+belly_color = Color(0.12, 0.12, 0.13, 1)
+fin_color = Color(0.06, 0.06, 0.07, 1)
+sheen = 0.6
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Dalmatian"
+weight = 1
+back_color = Color(0.94, 0.94, 0.91, 1)
+side_color = Color(0.95, 0.95, 0.92, 1)
+belly_color = Color(0.98, 0.98, 0.96, 1)
+mottle_color = Color(0.05, 0.05, 0.05, 1)
+mottle_scale = 12
+mottle_amount = 0.4
+fin_color = Color(0.93, 0.93, 0.9, 1)
+spot_color = Color(0.05, 0.05, 0.05, 1)
+spot_density = 30
+spot_size = 0.25
+spots_on_body = false
+spots_on_fins = 1
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Gold"
+weight = 1
+back_color = Color(0.98, 0.7, 0.2, 1)
+side_color = Color(1, 0.8, 0.3, 1)
+belly_color = Color(1, 0.9, 0.6, 1)
+fin_color = Color(1, 0.75, 0.3, 1)
+
+[sub_resource type="Resource" id="Pattern_3"]
+script = ExtResource("2_pattern")
+morph_name = "Silver"
+weight = 0.6
+back_color = Color(0.75, 0.78, 0.8, 1)
+side_color = Color(0.88, 0.9, 0.9, 1)
+belly_color = Color(0.95, 0.95, 0.95, 1)
+fin_color = Color(0.85, 0.87, 0.88, 1)
+sheen = 0.7
+
+[resource]
+script = ExtResource("1_species")
+id = "molly"
+display_name = "Molly"
+group = 1
+length = 0.8
+body_height = 0.3
+body_width = 0.13
+tail_size = 0.25
+tail_shape = 1
+tail_spread = 1.2
+dorsal_size = 0.9
+dorsal_start = 0.3
+dorsal_end = 0.75
+dorsal_sail = 0.8
+anal_size = 0.3
+cruise_speed = 0.9
+max_speed = 3
+acceleration = 3.2
+turn_rate = 2.8
+max_pitch_deg = 32
+activity = 0.55
+preferred_depth_min = 0.4
+preferred_depth_max = 0.9
+swim_amplitude = 0.09
+tail_beat_rate = 2.8
+wave_count = 0.9
+schooling = 0.25
+shyness = 0.15
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2"), SubResource("Pattern_3")])

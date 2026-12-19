@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+back_color = Color(0.6, 0.6, 0.55, 1)
+side_color = Color(0.82, 0.82, 0.78, 1)
+belly_color = Color(0.92, 0.92, 0.9, 1)
+stripe_color = Color(1, 0.35, 0.15, 1)
+stripe_v = 0.08
+stripe_width = 0.1
+stripe_start = 0.05
+stripe_end = 1
+stripe_glow = 1
+fin_color = Color(0.88, 0.88, 0.86, 1)
+fin_edge_color = Color(1, 1, 1, 0.8)
+fin_edge_start = 0.75
+sheen = 0.6
+
+[resource]
+script = ExtResource("1_species")
+id = "glowlight_tetra"
+display_name = "Glowlight Tetra"
+group = 0
+length = 0.4
+body_height = 0.12
+body_width = 0.06
+tail_size = 0.3
+tail_spread = 1
+dorsal_size = 0.5
+anal_size = 0.4
+cruise_speed = 1
+max_speed = 3.5
+acceleration = 3.5
+turn_rate = 3
+max_pitch_deg = 35
+activity = 0.75
+preferred_depth_min = 0.3
+preferred_depth_max = 0.75
+swim_amplitude = 0.09
+tail_beat_rate = 3.4
+wave_count = 0.9
+schooling = 0.85
+shyness = 0.4
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0")])

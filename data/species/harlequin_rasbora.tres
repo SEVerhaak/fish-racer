@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+back_color = Color(0.62, 0.45, 0.4, 1)
+side_color = Color(0.92, 0.6, 0.5, 1)
+belly_color = Color(0.96, 0.84, 0.76, 1)
+patch_color = Color(0.06, 0.05, 0.08, 1)
+patch_center = Vector2(0.7, 0.12)
+patch_size = Vector2(0.27, 0.58)
+patch_taper = 1
+fin_color = Color(0.96, 0.56, 0.4, 1)
+fin_edge_color = Color(0.92, 0.32, 0.28, 0.6)
+sheen = 0.6
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Espei"
+weight = 0.5
+back_color = Color(0.7, 0.42, 0.25, 1)
+side_color = Color(0.96, 0.58, 0.26, 1)
+belly_color = Color(0.98, 0.82, 0.62, 1)
+patch_color = Color(0.06, 0.05, 0.08, 1)
+patch_center = Vector2(0.72, 0.2)
+patch_size = Vector2(0.24, 0.35)
+patch_taper = 1
+fin_color = Color(0.96, 0.6, 0.3, 1)
+sheen = 0.6
+
+[resource]
+script = ExtResource("1_species")
+id = "harlequin_rasbora"
+display_name = "Harlequin Rasbora"
+group = 0
+length = 0.5
+body_height = 0.2
+body_width = 0.08
+tail_size = 0.3
+tail_spread = 1.2
+dorsal_size = 0.6
+dorsal_start = 0.42
+dorsal_end = 0.62
+anal_size = 0.3
+cruise_speed = 1.1
+max_speed = 3.5
+acceleration = 3.5
+turn_rate = 3
+max_pitch_deg = 35
+activity = 0.75
+preferred_depth_min = 0.35
+preferred_depth_max = 0.8
+swim_amplitude = 0.09
+tail_beat_rate = 3.2
+wave_count = 0.9
+schooling = 0.85
+shyness = 0.35
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

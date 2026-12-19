@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+back_color = Color(0.72, 0.74, 0.72, 1)
+side_color = Color(0.86, 0.88, 0.86, 1)
+belly_color = Color(0.94, 0.94, 0.92, 1)
+head_color = Color(0.92, 0.12, 0.12, 1)
+head_end = 0.22
+fin_color = Color(0.9, 0.9, 0.9, 1)
+tail_color = Color(0.97, 0.97, 0.97, 1)
+fin_band_color = Color(0.05, 0.05, 0.06, 1)
+fin_band_count = 5
+fin_band_tail_only = true
+sheen = 0.6
+
+[resource]
+script = ExtResource("1_species")
+id = "rummy_nose_tetra"
+display_name = "Rummy-Nose Tetra"
+group = 0
+length = 0.48
+body_height = 0.13
+body_width = 0.07
+tail_size = 0.3
+tail_spread = 1.15
+dorsal_size = 0.5
+anal_size = 0.4
+cruise_speed = 1.2
+max_speed = 3.8
+acceleration = 3.5
+turn_rate = 3
+max_pitch_deg = 35
+activity = 0.8
+preferred_depth_min = 0.3
+preferred_depth_max = 0.75
+swim_amplitude = 0.09
+tail_beat_rate = 3.4
+wave_count = 0.9
+schooling = 0.95
+shyness = 0.35
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0")])

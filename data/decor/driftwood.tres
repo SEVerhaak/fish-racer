@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "driftwood"
+display_name = "Driftwood"
+category = 0
+shape = 2
+size = Vector3(4.0, 2.6, 1.6)
+primary_color = Color(0.42, 0.3, 0.2, 1)
+secondary_color = Color(0.58, 0.45, 0.32, 1)
+variants = 3
+scale_variation = 0.12
+sink = 0.05
+sway = 0.0
+solid = true
+hideable = true
+collision = 1
+hide_spot = Vector3(0, 0.8, 0.55)
+hide_radius = 0.9

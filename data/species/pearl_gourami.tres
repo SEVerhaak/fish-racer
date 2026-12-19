@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="FishSpecies" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish/fish_species.gd" id="1_species"]
+[ext_resource type="Script" path="res://scripts/fish/fish_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+back_color = Color(0.52, 0.47, 0.4, 1)
+side_color = Color(0.7, 0.66, 0.58, 1)
+belly_color = Color(0.88, 0.8, 0.7, 1)
+spot_color = Color(0.97, 0.96, 0.92, 1)
+spot_density = 28
+spot_size = 0.3
+spot_v_min = -1
+spot_v_max = 1.2
+spots_on_fins = 1
+stripe_color = Color(0.12, 0.1, 0.08, 1)
+stripe_v = 0
+stripe_width = 0.07
+stripe_start = 0.05
+stripe_end = 0.92
+stripe_wobble = 0.6
+patch2_color = Color(0.95, 0.45, 0.15, 0.9)
+patch2_center = Vector2(0.3, -0.7)
+patch2_size = Vector2(0.25, 0.4)
+fin_color = Color(0.74, 0.68, 0.58, 1)
+fin_edge_color = Color(0.95, 0.5, 0.2, 0.6)
+fin_edge_start = 0.7
+sheen = 0.5
+
+[resource]
+script = ExtResource("1_species")
+id = "pearl_gourami"
+display_name = "Pearl Gourami"
+group = 3
+length = 1.1
+body_height = 0.42
+body_width = 0.13
+tail_size = 0.24
+tail_shape = 1
+tail_spread = 0.95
+dorsal_size = 0.45
+dorsal_start = 0.5
+dorsal_end = 0.85
+anal_size = 0.5
+anal_start = 0.32
+anal_end = 0.95
+anal_sail = 0.85
+feeler_length = 0.72
+cruise_speed = 0.6
+max_speed = 2.3
+acceleration = 1.9
+turn_rate = 1.7
+max_pitch_deg = 28
+activity = 0.35
+preferred_depth_min = 0.4
+preferred_depth_max = 0.85
+swim_amplitude = 0.05
+tail_beat_rate = 1.7
+wave_count = 0.7
+schooling = 0.15
+shyness = 0.3
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0")])

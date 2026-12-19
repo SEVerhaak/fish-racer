@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "slate_stack"
+display_name = "Slate Stack"
+category = 0
+shape = 1
+size = Vector3(2.0, 1.4, 1.6)
+primary_color = Color(0.36, 0.37, 0.41, 1)
+secondary_color = Color(0.38, 0.5, 0.28, 1)
+variants = 3
+scale_variation = 0.12
+sink = 0.06
+sway = 0.0
+solid = true
+hideable = false
