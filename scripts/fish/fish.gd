@@ -22,6 +22,8 @@ const BANK_PER_TURN := 0.22      # roll in radians per rad/s of turning
 const MAX_BANK := 0.6
 const FLEE_WEIGHT := 3.0
 const DECOR_AVOID_WEIGHT := 3.5
+## How hard a fish eases away from decor right next to its body.
+const BODY_PUSH := 2.0
 ## Seconds of being stuck behind decor before the fish gives up on its goal.
 const GIVE_UP_TIME := 0.7
 const SEPARATION_WEIGHT := 2.0
@@ -57,6 +59,7 @@ var _bank := 0.0
 var _yaw_rate := 0.0
 var _body_scale := Vector3.ONE   # width, height, length
 var _rng := RandomNumberGenerator.new()
+var _body_probe := SphereShape3D.new()
 var _material: ShaderMaterial
 var _manager: FishManager
 var _neighbors: Array[Fish] = []
@@ -82,7 +85,7 @@ var _stuck_checks := 0
 
 
 func _ready() -> void:
-	_rng.randomize()
+	_rng = GameRandom.make()
 	_manager = get_parent() as FishManager
 	_last_free = global_position
 	# Where this fish likes to be relative to its school's leader.
@@ -451,6 +454,22 @@ func _cast_feelers() -> Vector3:
 		var dist := origin.distance_to(hit.position)
 		clear[i] = dist
 		push += hit.normal * (1.0 - dist / look) * (1.5 if i == 0 else 0.8)
+	# The feelers only look ahead, so a fish gliding along a rock's flank never
+	# sees it. Check for anything just past the body itself, too, and ease
+	# away from that surface. Strongest when actually touching.
+	_body_probe.radius = get_half_height() + 0.08
+	var body_query := PhysicsShapeQueryParameters3D.new()
+	body_query.shape = _body_probe
+	body_query.transform = Transform3D(Basis.IDENTITY, origin)
+	body_query.collision_mask = Layers.DECOR
+	# Not while hiding: hiding spots are snug on purpose (the pot's mouth).
+	var rest := {} if mood == Mood.HIDE else space.get_rest_info(body_query)
+	if not rest.is_empty():
+		var away: Vector3 = origin - rest.point
+		var gap := away.length()
+		var normal: Vector3 = away / gap if gap > 1e-4 else rest.normal
+		push += normal * BODY_PUSH * (1.0 - clampf(gap / _body_probe.radius, 0.0, 1.0) + 0.3)
+
 	_blocked = 1.0 - clear[0] / look
 	if _blocked > 0.0:
 		# Something straight ahead: turn to whichever side has more room, and rise a little.

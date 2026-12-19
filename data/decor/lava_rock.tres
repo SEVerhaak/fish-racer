@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Black"
+weight = 1
+dot_color = Color(0.06, 0.05, 0.05, 1)
+dot_density = 10
+dot_size = 0.22
+dot2_color = Color(0.04, 0.03, 0.03, 1)
+dot2_density = 22
+dot2_size = 0.18
+mottle_color = Color(0.3, 0.12, 0.08, 0.8)
+mottle_scale = 3
+mottle_amount = 0.35
+sheen = 0.15
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Red"
+weight = 0.7
+primary_color = Color(0.42, 0.16, 0.1, 1)
+dot_color = Color(0.12, 0.05, 0.04, 1)
+dot_density = 10
+dot_size = 0.22
+dot2_color = Color(0.08, 0.03, 0.03, 1)
+dot2_density = 22
+dot2_size = 0.18
+sheen = 0.15
+
+[resource]
+script = ExtResource("1_item")
+id = "lava_rock"
+display_name = "Lava Rock"
+category = 0
+shape = 0
+size = Vector3(1.6, 1.2, 1.4)
+primary_color = Color(0.22, 0.15, 0.13, 1)
+secondary_color = Color(0.3, 0.2, 0.16, 1)
+variants = 5
+scale_variation = 0.25
+sink = 0.08
+bumpiness = 0.75
+face_moss = false
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

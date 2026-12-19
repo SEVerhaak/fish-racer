@@ -1,6 +1,29 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Grey Slate"
+weight = 1
+strata_color = Color(0.26, 0.27, 0.3, 0.8)
+strata_spacing = 0.08
+strata_width = 0.25
+strata_warp = 0.2
+sheen = 0.45
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Rust Slate"
+weight = 0.7
+primary_color = Color(0.44, 0.33, 0.26, 1)
+strata_color = Color(0.56, 0.36, 0.22, 0.8)
+strata_spacing = 0.08
+strata_width = 0.3
+mottle_color = Color(0.3, 0.24, 0.2, 0.7)
+mottle_scale = 2
+mottle_amount = 0.4
 
 [resource]
 script = ExtResource("1_item")
@@ -8,12 +31,10 @@ id = "slate_stack"
 display_name = "Slate Stack"
 category = 0
 shape = 1
-size = Vector3(2.0, 1.4, 1.6)
+size = Vector3(2, 1.4, 1.6)
 primary_color = Color(0.36, 0.37, 0.41, 1)
 secondary_color = Color(0.38, 0.5, 0.28, 1)
-variants = 3
-scale_variation = 0.12
+variants = 4
+scale_variation = 0.15
 sink = 0.06
-sway = 0.0
-solid = true
-hideable = false
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

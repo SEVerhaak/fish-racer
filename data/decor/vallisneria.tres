@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Green"
+weight = 1
+midrib_color = Color(0.55, 0.8, 0.4, 0.5)
+midrib_width = 0.1
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Red Jungle"
+weight = 0.6
+primary_color = Color(0.62, 0.3, 0.2, 1)
+secondary_color = Color(0.3, 0.35, 0.15, 1)
+leaf_tip_color = Color(0.75, 0.25, 0.2, 1)
+leaf_tip_start = 0.6
+
+[resource]
+script = ExtResource("1_item")
+id = "vallisneria"
+display_name = "Vallisneria"
+category = 1
+shape = 16
+size = Vector3(1.2, 4.6, 1.2)
+primary_color = Color(0.42, 0.7, 0.3, 1)
+secondary_color = Color(0.2, 0.42, 0.16, 1)
+variants = 4
+scale_variation = 0.15
+sway = 0.55
+solid = false
+hideable = true
+hide_spot = Vector3(0, 1.4, 0)
+hide_radius = 0.35
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

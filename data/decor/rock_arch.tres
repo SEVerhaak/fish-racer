@@ -1,6 +1,28 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Mossy"
+weight = 1
+moss_color = Color(0.22, 0.42, 0.16, 1)
+moss_amount = 0.55
+moss_scale = 1.8
+dot2_color = Color(0.38, 0.38, 0.4, 0.7)
+dot2_density = 14
+dot2_size = 0.1
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Sandstone"
+weight = 0.7
+primary_color = Color(0.68, 0.53, 0.37, 1)
+strata_color = Color(0.56, 0.41, 0.27, 0.8)
+strata_spacing = 0.16
+strata_width = 0.32
+strata_warp = 0.6
 
 [resource]
 script = ExtResource("1_item")
@@ -18,3 +40,4 @@ collision = 2
 hideable = true
 hide_spot = Vector3(0, 0.6, 0)
 hide_radius = 0.3
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

@@ -9,7 +9,8 @@ extends Resource
 ## DecorMeshBuilder from `shape` and the values below.
 
 enum Category { ROCK, PLANT, ORNAMENT }
-enum Shape { ROCK, SLATE_STACK, DRIFTWOOD, SWORD_PLANT, GRASS_TUFT, CASTLE, CLAY_POT, AIR_STONE, ROCK_ARCH, MOSS_BALL, JAVA_FERN, STEM_PLANT, TREASURE_CHEST }
+enum Shape { ROCK, SLATE_STACK, DRIFTWOOD, SWORD_PLANT, GRASS_TUFT, CASTLE, CLAY_POT, AIR_STONE, ROCK_ARCH, MOSS_BALL, JAVA_FERN, STEM_PLANT, TREASURE_CHEST,
+	QUARTZ, PEBBLES, ANUBIAS, VALLISNERIA, TIGER_LOTUS, CRYPTOCORYNE, CABOMBA, HAIRGRASS }
 ## HULL wraps the piece in its outer shape: best for lumpy, closed things
 ## like rocks. MESH follows every face, so fish fit between branches or
 ## inside a pot, but there's no "inside" to it. PARTS wraps each part of
@@ -39,6 +40,17 @@ enum CollisionKind { HULL, MESH, PARTS }
 @export_range(0.0, 1.0) var sway := 0.0
 ## Sends a stream of bubbles up to the surface, like an air stone.
 @export var bubbles := false
+## Rocks: how lumpy the surface is. Low for smooth river stones, high for lava rock.
+@export_range(0.0, 1.0) var bumpiness := 0.45
+## Rocks: paint some upward faces in the secondary color, as moss.
+@export var face_moss := true
+## Stacked rocks: how many slabs.
+@export_range(1, 8) var layers := 3
+## Color forms: each placed piece picks one by weight, unless the player
+## picks one. The first is used for the catalog icon.
+@export var patterns: Array[DecorPattern] = []
+## How much placed pieces differ in hue and brightness.
+@export_range(0.0, 1.0) var color_variation := 0.4
 
 @export_group("Behaviour")
 ## Fish and the player can't pass through solid decor. Plants aren't solid.
@@ -53,3 +65,25 @@ enum CollisionKind { HULL, MESH, PARTS }
 ## For hiding places with one way in, like a pot: where a fish lines up
 ## first, so it swims in through the opening. Zero for none.
 @export var hide_entry := Vector3.ZERO
+
+
+## The color form at `index`, or a plain one if the item has none.
+func get_pattern(index: int) -> DecorPattern:
+	if patterns.is_empty():
+		return DecorPattern.new()
+	return patterns[clampi(index, 0, patterns.size() - 1)]
+
+
+## A random color form, picked by weight.
+func pick_morph(rng: RandomNumberGenerator) -> int:
+	var total := 0.0
+	for p in patterns:
+		total += p.weight
+	if total <= 0.0:
+		return 0
+	var roll := rng.randf() * total
+	for i in patterns.size():
+		roll -= patterns[i].weight
+		if roll <= 0.0:
+			return i
+	return patterns.size() - 1

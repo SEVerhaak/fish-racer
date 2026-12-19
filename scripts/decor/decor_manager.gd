@@ -27,6 +27,8 @@ func add_from_state(state: Dictionary) -> DecorPiece:
 	piece.variant = state.variant
 	piece.uid = state.uid if state.uid > 0 else _next_uid
 	piece.base_floor = state.get("base_floor", 0.0)
+	piece.morph = state.get("morph", -1)
+	piece.look_seed = state.get("look_seed", -1)
 	piece.name = "%s_%d" % [piece.item.id, piece.uid]
 	_next_uid = maxi(_next_uid, piece.uid + 1)
 	add_child(piece)

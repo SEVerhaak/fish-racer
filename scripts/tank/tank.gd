@@ -37,6 +37,20 @@ const LIGHT_SHAFT_SHADER := preload("res://shaders/light_shaft.gdshader")
 		caustic_scale = value
 		_update_shader_globals()
 
+## How hard the water flows, as if from a filter: 0 still, 1 strong.
+## Plants lean and wave with it, and specks and bubbles drift along.
+@export_range(0.0, 1.0) var current_strength := 0.35:
+	set(value):
+		current_strength = value
+		_update_current()
+## Which way the water flows, in degrees around the vertical, 0 = along +X.
+@export_range(-180.0, 180.0) var current_angle := 15.0:
+	set(value):
+		current_angle = value
+		_update_current()
+
+signal current_changed
+
 const SAND_CELL := 0.5
 const SAND_INSET := 0.02   # keeps the sand off the glass to avoid z-fighting
 const WATER_INSET := 0.01
@@ -103,6 +117,25 @@ var _grid := Vector2i(1, 1)
 
 func _ready() -> void:
 	_rebuild()
+	GameSettings.current().changed.connect(apply_quality)
+
+
+## Low quality (Settings): no light shadow or light rays, fewer specks.
+func apply_quality() -> void:
+	if not _generated:
+		return
+	var low := GameSettings.current().is_low()
+	for child in _generated.get_children():
+		if child is SpotLight3D:
+			child.shadow_enabled = not low
+		elif child.name.begins_with("LightShaft"):
+			child.visible = not low
+		elif child is CPUParticles3D and child.name == "Specks":
+			var full: int = child.get_meta("full_amount", child.amount)
+			child.set_meta("full_amount", full)
+			var want := maxi(full / 3, 30) if low else full
+			if child.amount != want:
+				child.amount = want
 
 
 # --- Public API -------------------------------------------------------------
@@ -211,6 +244,7 @@ func _rebuild() -> void:
 	_build_light(s)
 	_build_particles(s)
 	_update_shader_globals()
+	apply_quality()
 	rebuilt.emit()
 
 
@@ -236,7 +270,7 @@ func _build_particles(s: Vector3) -> void:
 	specks.position = water.get_center()
 	specks.direction = Vector3.UP
 	specks.spread = 180.0
-	specks.gravity = Vector3(0.0, -0.01, 0.0)
+	specks.gravity = Vector3(0.0, -0.01, 0.0) + global_basis.inverse() * get_current_drift() * 0.15
 	specks.initial_velocity_min = 0.01
 	specks.initial_velocity_max = 0.05
 	specks.scale_amount_min = 0.6
@@ -254,6 +288,31 @@ func _update_shader_globals() -> void:
 	RenderingServer.global_shader_parameter_set(&"water_box_max", box.end)
 	RenderingServer.global_shader_parameter_set(&"caustic_strength", caustic_strength)
 	RenderingServer.global_shader_parameter_set(&"caustic_scale", caustic_scale)
+	_update_current()
+
+
+## Which way the water flows, in global X / Z.
+func get_current_direction() -> Vector2:
+	var local := Vector3(cos(deg_to_rad(current_angle)), 0.0, -sin(deg_to_rad(current_angle)))
+	var g := global_basis * local
+	return Vector2(g.x, g.z).normalized() if Vector2(g.x, g.z).length() > 0.001 else Vector2.RIGHT
+
+
+## A drift velocity for things floating in the water, in units per second.
+func get_current_drift() -> Vector3:
+	var d := get_current_direction()
+	return Vector3(d.x, 0.0, d.y) * current_strength * 0.25
+
+
+func _update_current() -> void:
+	if not is_inside_tree():
+		return
+	RenderingServer.global_shader_parameter_set(&"current_dir", get_current_direction())
+	RenderingServer.global_shader_parameter_set(&"current_strength", current_strength)
+	var specks := _generated.get_node_or_null("Specks") as CPUParticles3D if _generated else null
+	if specks:
+		specks.gravity = Vector3(0.0, -0.01, 0.0) + global_basis.inverse() * get_current_drift() * 0.15
+	current_changed.emit()
 
 
 func _height_at(i: int, j: int) -> float:

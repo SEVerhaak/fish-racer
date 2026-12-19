@@ -1,21 +1,45 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Red Ludwigia"
+weight = 1
+midrib_color = Color(0.95, 0.5, 0.45, 0.6)
+midrib_width = 0.12
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Green Rotala"
+weight = 1
+primary_color = Color(0.45, 0.78, 0.35, 1)
+secondary_color = Color(0.2, 0.45, 0.18, 1)
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Rosy"
+weight = 0.7
+primary_color = Color(0.92, 0.5, 0.58, 1)
+secondary_color = Color(0.35, 0.5, 0.25, 1)
+leaf_tip_color = Color(0.98, 0.7, 0.75, 0.8)
+leaf_tip_start = 0.5
 
 [resource]
 script = ExtResource("1_item")
 id = "stem_plant"
-display_name = "Red Stem Plant"
+display_name = "Stem Plant"
 category = 1
 shape = 11
-size = Vector3(1.0, 2.8, 1.0)
+size = Vector3(1, 2.8, 1)
 primary_color = Color(0.82, 0.26, 0.2, 1)
 secondary_color = Color(0.25, 0.5, 0.2, 1)
 variants = 4
 scale_variation = 0.15
-sink = 0.0
 sway = 0.22
 solid = false
 hideable = true
 hide_spot = Vector3(0, 0.9, 0)
 hide_radius = 0.35
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2")])

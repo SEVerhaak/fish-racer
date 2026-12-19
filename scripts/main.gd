@@ -12,6 +12,18 @@ func _ready() -> void:
 	build_controller.swim_requested.connect(enter_fish_view)
 	fish_view.exited.connect(_on_fish_view_exited)
 	build_ui.modal_changed.connect(_on_modal_changed)
+	GameSettings.current().changed.connect(_apply_quality)
+	_apply_quality()
+
+
+## Low quality: no sun shadows or anti-aliasing, and the 3D view drawn at
+## three quarters of the screen's resolution, then scaled up.
+func _apply_quality() -> void:
+	var low := GameSettings.current().is_low()
+	var viewport := get_viewport()
+	viewport.msaa_3d = Viewport.MSAA_DISABLED if low else Viewport.MSAA_2X
+	viewport.scaling_3d_scale = 0.75 if low else 1.0
+	($Sun as DirectionalLight3D).shadow_enabled = not low
 
 
 ## Build tools and camera keys are off while a Save / Open / New dialog is up.

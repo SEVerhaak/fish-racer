@@ -16,6 +16,11 @@ signal saves_changed
 signal loaded(name: String)
 
 const SAVE_DIR := "user://aquariums"
+## Ready-made aquariums that come with the game, in the same format as saves.
+## Made by res://tools/make_samples.gd.
+const SAMPLE_DIR := "res://data/samples"
+## Opened on the very first launch, when there's no autosave yet.
+const FIRST_SAMPLE := "community_tank"
 const AUTOSAVE_FILE := "autosave"
 const FORMAT := 1
 ## How long after the last change the autosave is written.
@@ -34,6 +39,9 @@ var autosave_enabled := true
 ## Where saves go. Tests point this somewhere else.
 var save_dir := SAVE_DIR
 
+## True on the very first launch, when a sample tank was opened.
+var first_launch := false
+
 var _dirty := false
 var _dirty_time := 0.0
 var _loading := false
@@ -47,9 +55,14 @@ func _ready() -> void:
 	decor_manager.changed.connect(_mark_dirty)
 	fish_manager.population_changed.connect(_mark_dirty)
 	tank.rebuilt.connect(_mark_dirty)
+	tank.current_changed.connect(_mark_dirty)
 	build_controller.history_changed.connect(_mark_dirty)
-	if autosave_enabled and FileAccess.file_exists(_path(AUTOSAVE_FILE)):
-		load_file.call_deferred(AUTOSAVE_FILE)
+	if autosave_enabled:
+		if FileAccess.file_exists(_path(AUTOSAVE_FILE)):
+			load_file.call_deferred(AUTOSAVE_FILE)
+		else:
+			first_launch = true
+			load_sample.call_deferred(FIRST_SAMPLE)
 
 
 func _process(delta: float) -> void:
@@ -116,6 +129,40 @@ func save(save_name: String) -> bool:
 	return true
 
 
+## The sample tanks, in name order: {id, name, description, fish, decor}.
+func list_samples() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for file_name in DirAccess.get_files_at(SAMPLE_DIR):
+		# Exported games may list files with an extra suffix; take the .json only.
+		if not file_name.ends_with(".json"):
+			continue
+		var data := _read_path("%s/%s" % [SAMPLE_DIR, file_name])
+		if data.is_empty():
+			continue
+		result.append({
+			"id": file_name.get_basename(),
+			"name": str(data.get("name", file_name.get_basename())),
+			"description": str(data.get("description", "")),
+			"fish": (data.get("fish", []) as Array).size(),
+			"decor": (data.get("decor", []) as Array).size(),
+			"order": int(data.get("order", 99)),
+		})
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.name < b.name if a.order == b.order else a.order < b.order)
+	return result
+
+
+## Replaces the tank with a sample. It's then the player's to change and
+## save under a name of their own; the sample itself never changes.
+func load_sample(id: String) -> bool:
+	var data := _read_path("%s/%s.json" % [SAMPLE_DIR, id])
+	if data.is_empty():
+		return false
+	await apply_dict(data)
+	loaded.emit(current_name)
+	_mark_dirty()
+	return true
+
+
 func delete(file: String) -> void:
 	DirAccess.remove_absolute(_path(file))
 	saves_changed.emit()
@@ -167,6 +214,8 @@ func to_dict(save_name := current_name) -> Dictionary:
 			"variant": piece.variant,
 			"transform": _from_transform(to_tank * piece.global_transform),
 			"base_floor": piece.base_floor,
+			"morph": piece.morph,
+			"look_seed": piece.look_seed,
 		})
 	var fish := []
 	for f in fish_manager.get_all():
@@ -185,6 +234,7 @@ func to_dict(save_name := current_name) -> Dictionary:
 			"preset": Tank.Preset.keys()[tank.preset],
 			"custom_size": _from_vector(tank.custom_size),
 			"substrate_seed": tank.substrate_seed,
+			"current": tank.current_strength,
 		},
 		"decor": decor,
 		"fish": fish,
@@ -204,6 +254,7 @@ func apply_dict(data: Dictionary) -> void:
 	var preset: int = Tank.Preset.keys().find(preset_name)
 	var custom := _to_vector(tank_data.get("custom_size", null), tank.custom_size)
 	var sand_seed := int(tank_data.get("substrate_seed", tank.substrate_seed))
+	tank.current_strength = clampf(float(tank_data.get("current", 0.35)), 0.0, 1.0)
 	if preset >= 0 and (preset != tank.preset or custom != tank.custom_size or sand_seed != tank.substrate_seed):
 		tank.custom_size = custom
 		tank.substrate_seed = sand_seed
@@ -228,6 +279,8 @@ func apply_dict(data: Dictionary) -> void:
 			"variant": clampi(int(entry.get("variant", 0)), 0, item.variants - 1),
 			"transform": tank.global_transform * _to_transform(entry.get("transform", null)),
 			"base_floor": float(entry.get("base_floor", 0.0)),
+			"morph": int(entry.get("morph", -1)) if int(entry.get("morph", -1)) < item.patterns.size() else -1,
+			"look_seed": int(entry.get("look_seed", -1)),
 		})
 	for entry: Dictionary in data.get("fish", []):
 		var s: FishSpecies = species.get(str(entry.get("species", "")))
@@ -237,7 +290,7 @@ func apply_dict(data: Dictionary) -> void:
 		var pos := tank.global_transform * _to_vector(entry.get("position", null), Vector3.ZERO)
 		var heading := tank.global_transform.basis * _to_vector(entry.get("heading", null), Vector3.ZERO)
 		if not tank.is_point_in_water(pos):
-			pos = fish_manager.random_free_point(s, RandomNumberGenerator.new())
+			pos = fish_manager.random_free_point(s, GameRandom.make())
 		var morph := int(entry.get("morph", -1))
 		fish_manager.spawn(s, pos, heading.normalized(), 0, morph if morph < s.patterns.size() else -1, int(entry.get("look_seed", -1)))
 	if skipped > 0:
@@ -287,12 +340,16 @@ func _write(file: String, data: Dictionary) -> bool:
 
 
 func _read(file: String) -> Dictionary:
-	if not FileAccess.file_exists(_path(file)):
+	return _read_path(_path(file))
+
+
+func _read_path(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
 		return {}
 	var json := JSON.new()
-	var parsed: Variant = json.data if json.parse(FileAccess.get_file_as_string(_path(file))) == OK else null
+	var parsed: Variant = json.data if json.parse(FileAccess.get_file_as_string(path)) == OK else null
 	if not parsed is Dictionary or int(parsed.get("format", 0)) > FORMAT:
-		push_warning("Couldn't read save %s." % file)
+		push_warning("Couldn't read save %s." % path.get_file())
 		return {}
 	return parsed
 

@@ -44,7 +44,7 @@ static func _make_cell_order() -> Array[Vector3i]:
 
 
 func _ready() -> void:
-	_rng.randomize()
+	_rng = GameRandom.make()
 	if tank == null:
 		push_warning("FishManager has no tank assigned.")
 		return

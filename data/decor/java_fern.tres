@@ -1,6 +1,29 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+midrib_color = Color(0.12, 0.3, 0.12, 0.9)
+midrib_width = 0.07
+leaf_vein_color = Color(0.12, 0.3, 0.12, 0.7)
+leaf_vein_count = 8
+leaf_vein_width = 0.12
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Brown Tips"
+weight = 0.6
+midrib_color = Color(0.12, 0.3, 0.12, 0.9)
+midrib_width = 0.07
+leaf_tip_color = Color(0.3, 0.2, 0.1, 1)
+leaf_tip_start = 0.75
+leaf_spot_color = Color(0.25, 0.16, 0.08, 0.8)
+leaf_spot_density = 12
+leaf_spot_size = 0.18
 
 [resource]
 script = ExtResource("1_item")
@@ -13,9 +36,9 @@ primary_color = Color(0.2, 0.46, 0.2, 1)
 secondary_color = Color(0.08, 0.26, 0.1, 1)
 variants = 4
 scale_variation = 0.15
-sink = 0.0
 sway = 0.12
 solid = false
 hideable = true
 hide_spot = Vector3(0, 0.55, 0)
 hide_radius = 0.4
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

@@ -1,0 +1,780 @@
+{
+	"decor": [
+		{
+			"base_floor": 0.876777496649039,
+			"id": "driftwood",
+			"look_seed": 364878,
+			"morph": 0,
+			"transform": [
+				0.9633,
+				0.0,
+				-0.1456,
+				0.0,
+				0.9743,
+				0.0,
+				0.1456,
+				0.0,
+				0.9633,
+				0.4,
+				0.7584,
+				-1.3
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.776608633130951,
+			"id": "sword_plant",
+			"look_seed": 816008,
+			"morph": 0,
+			"transform": [
+				-0.7143,
+				0.0,
+				-0.6543,
+				0.0,
+				0.9687,
+				0.0,
+				0.6543,
+				0.0,
+				-0.7143,
+				-3.703,
+				0.5027,
+				-0.8874
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.803419257142276,
+			"id": "vallisneria",
+			"look_seed": 208179,
+			"morph": 0,
+			"transform": [
+				0.8371,
+				0.0,
+				-0.3539,
+				0.0,
+				0.9088,
+				0.0,
+				0.3539,
+				0.0,
+				0.8371,
+				4.6846,
+				0.4741,
+				-1.3105
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.75123414201478,
+			"id": "vallisneria",
+			"look_seed": 389884,
+			"morph": 0,
+			"transform": [
+				0.3569,
+				0.0,
+				-0.918,
+				0.0,
+				0.9849,
+				0.0,
+				0.918,
+				0.0,
+				0.3569,
+				4.4352,
+				0.4037,
+				-0.9105
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.839248102519335,
+			"id": "java_fern",
+			"look_seed": 622071,
+			"morph": 0,
+			"transform": [
+				1.0418,
+				0.0,
+				0.0,
+				0.0,
+				1.0418,
+				0.0,
+				0.0,
+				0.0,
+				1.0418,
+				-2.0,
+				0.711,
+				-1.6
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.523951559004732,
+			"id": "cryptocoryne",
+			"look_seed": 790504,
+			"morph": 0,
+			"transform": [
+				1.1509,
+				0.0,
+				0.0,
+				0.0,
+				1.1509,
+				0.0,
+				0.0,
+				0.0,
+				1.1509,
+				-3.6,
+				0.4262,
+				1.1
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.436235214222173,
+			"id": "cryptocoryne",
+			"look_seed": 788212,
+			"morph": 1,
+			"transform": [
+				1.1946,
+				0.0,
+				0.0,
+				0.0,
+				1.1946,
+				0.0,
+				0.0,
+				0.0,
+				1.1946,
+				-2.6,
+				0.3374,
+				1.6
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.601577519065692,
+			"id": "anubias",
+			"look_seed": 275049,
+			"morph": 0,
+			"transform": [
+				1.0127,
+				0.0,
+				0.0,
+				0.0,
+				1.0127,
+				0.0,
+				0.0,
+				0.0,
+				1.0127,
+				2.6,
+				0.5302,
+				0.6
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.555145144933048,
+			"id": "round_rock",
+			"look_seed": 134041,
+			"morph": 0,
+			"transform": [
+				0.8429,
+				0.0,
+				0.0,
+				0.0,
+				0.8429,
+				0.0,
+				0.0,
+				0.0,
+				0.8429,
+				4.4,
+				0.4702,
+				1.3
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.525883793491531,
+			"id": "round_rock",
+			"look_seed": 13706,
+			"morph": 0,
+			"transform": [
+				0.8351,
+				0.0,
+				0.0,
+				0.0,
+				0.8351,
+				0.0,
+				0.0,
+				0.0,
+				0.8351,
+				-0.8,
+				0.4421,
+				1.5
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.50218537981273,
+			"id": "grass_tuft",
+			"look_seed": 206376,
+			"morph": 0,
+			"transform": [
+				1.1276,
+				0.0,
+				0.0,
+				0.0,
+				1.1276,
+				0.0,
+				0.0,
+				0.0,
+				1.1276,
+				1.0,
+				0.422,
+				1.7
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.504777204173441,
+			"id": "hairgrass",
+			"look_seed": 630794,
+			"morph": 0,
+			"transform": [
+				0.9486,
+				0.0,
+				0.0,
+				0.0,
+				0.9486,
+				0.0,
+				0.0,
+				0.0,
+				0.9486,
+				-1.2,
+				0.4637,
+				0.6
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.556905234682456,
+			"id": "moss_ball",
+			"look_seed": 624483,
+			"morph": 0,
+			"transform": [
+				0.7935,
+				0.0,
+				0.0,
+				0.0,
+				0.7935,
+				0.0,
+				0.0,
+				0.0,
+				0.7935,
+				3.4,
+				0.5392,
+				1.8
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.681157092600725,
+			"id": "clay_pot",
+			"look_seed": 42960,
+			"morph": 0,
+			"transform": [
+				0.2739,
+				0.0,
+				-0.9867,
+				0.0,
+				1.024,
+				0.0,
+				0.9867,
+				0.0,
+				0.2739,
+				-4.6,
+				0.6184,
+				0.2
+			],
+			"variant": 0
+		}
+	],
+	"description": "Neons, rasboras and a pair of honey gouramis over driftwood and swords. A peaceful mix to start from.",
+	"fish": [
+		{
+			"heading": [
+				0.8004,
+				-0.5736,
+				0.1741
+			],
+			"look_seed": 442046,
+			"morph": 0,
+			"position": [
+				3.4311,
+				3.4176,
+				0.5021
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.6857,
+				-0.3235,
+				0.6521
+			],
+			"look_seed": 124347,
+			"morph": 0,
+			"position": [
+				3.1522,
+				2.7327,
+				0.6128
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.702,
+				-0.5736,
+				0.4222
+			],
+			"look_seed": 521041,
+			"morph": 0,
+			"position": [
+				3.2506,
+				2.6074,
+				0.0891
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				-0.287,
+				-0.2201,
+				0.9323
+			],
+			"look_seed": 742424,
+			"morph": 0,
+			"position": [
+				3.9442,
+				1.8459,
+				1.3145
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				-0.7048,
+				-0.5736,
+				0.4174
+			],
+			"look_seed": 228934,
+			"morph": 0,
+			"position": [
+				3.1468,
+				2.5926,
+				0.4886
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9802,
+				-0.1884,
+				0.0611
+			],
+			"look_seed": 615383,
+			"morph": 0,
+			"position": [
+				0.8926,
+				3.1942,
+				0.7322
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.692,
+				-0.5736,
+				0.4384
+			],
+			"look_seed": 161732,
+			"morph": 0,
+			"position": [
+				3.7035,
+				2.8488,
+				0.4268
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.7112,
+				-0.5736,
+				0.4064
+			],
+			"look_seed": 79543,
+			"morph": 0,
+			"position": [
+				3.8055,
+				2.565,
+				0.8515
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9774,
+				-0.191,
+				0.0903
+			],
+			"look_seed": 140198,
+			"morph": 0,
+			"position": [
+				1.1219,
+				3.4854,
+				0.4934
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.7637,
+				-0.5736,
+				0.2963
+			],
+			"look_seed": 521740,
+			"morph": 0,
+			"position": [
+				3.2742,
+				2.2815,
+				0.5156
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.6963,
+				-0.5736,
+				0.4314
+			],
+			"look_seed": 939490,
+			"morph": 0,
+			"position": [
+				2.662,
+				2.7824,
+				0.1771
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.7644,
+				-0.5736,
+				0.2945
+			],
+			"look_seed": 742828,
+			"morph": 0,
+			"position": [
+				2.873,
+				2.4132,
+				0.5053
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9856,
+				-0.0563,
+				0.1596
+			],
+			"look_seed": 993958,
+			"morph": 0,
+			"position": [
+				-2.2871,
+				2.9156,
+				0.226
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.5215,
+				-0.5736,
+				0.6317
+			],
+			"look_seed": 355594,
+			"morph": 1,
+			"position": [
+				-0.8494,
+				2.6385,
+				0.4176
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.9825,
+				-0.015,
+				0.1857
+			],
+			"look_seed": 201641,
+			"morph": 0,
+			"position": [
+				-2.527,
+				2.9286,
+				-0.1819
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.9833,
+				-0.0601,
+				0.172
+			],
+			"look_seed": 472797,
+			"morph": 1,
+			"position": [
+				-2.468,
+				2.916,
+				0.6368
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.2249,
+				-0.5736,
+				0.7877
+			],
+			"look_seed": 562163,
+			"morph": 1,
+			"position": [
+				0.2056,
+				2.8435,
+				0.1688
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.9757,
+				0.104,
+				0.193
+			],
+			"look_seed": 304369,
+			"morph": 0,
+			"position": [
+				-2.8588,
+				2.6645,
+				0.2204
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.8729,
+				-0.3432,
+				0.3468
+			],
+			"look_seed": 922686,
+			"morph": 1,
+			"position": [
+				0.8013,
+				2.1307,
+				-0.3764
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.8093,
+				-0.3938,
+				0.4359
+			],
+			"look_seed": 616200,
+			"morph": 1,
+			"position": [
+				-0.3572,
+				2.3461,
+				0.1364
+			],
+			"species": "harlequin_rasbora"
+		},
+		{
+			"heading": [
+				0.991,
+				-0.0077,
+				-0.1339
+			],
+			"look_seed": 342260,
+			"morph": 0,
+			"position": [
+				0.5588,
+				1.6852,
+				-0.1887
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				-0.93,
+				0.342,
+				-0.1343
+			],
+			"look_seed": 914192,
+			"morph": 0,
+			"position": [
+				1.5758,
+				1.8767,
+				-0.6599
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				0.959,
+				0.2395,
+				-0.1515
+			],
+			"look_seed": 762290,
+			"morph": 0,
+			"position": [
+				0.4634,
+				1.9345,
+				-0.8975
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				-0.9915,
+				0.1002,
+				0.083
+			],
+			"look_seed": 959288,
+			"morph": 1,
+			"position": [
+				2.5663,
+				1.8059,
+				-1.0466
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				0.9929,
+				0.0293,
+				0.1149
+			],
+			"look_seed": 40143,
+			"morph": 1,
+			"position": [
+				-1.1788,
+				1.7646,
+				-0.9487
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				0.9816,
+				-0.1886,
+				-0.0293
+			],
+			"look_seed": 719566,
+			"morph": 1,
+			"position": [
+				-2.3071,
+				2.0485,
+				-0.7717
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				-0.9835,
+				-0.1104,
+				0.1433
+			],
+			"look_seed": 176870,
+			"morph": 0,
+			"position": [
+				-0.1916,
+				3.5592,
+				-0.642
+			],
+			"species": "honey_gourami"
+		},
+		{
+			"heading": [
+				-0.9677,
+				0.0711,
+				-0.2417
+			],
+			"look_seed": 50431,
+			"morph": 0,
+			"position": [
+				-0.8293,
+				3.1209,
+				-0.8026
+			],
+			"species": "honey_gourami"
+		},
+		{
+			"heading": [
+				-0.9706,
+				0.0918,
+				-0.2225
+			],
+			"look_seed": 814866,
+			"morph": 0,
+			"position": [
+				1.8286,
+				1.4465,
+				-0.2495
+			],
+			"species": "otocinclus"
+		},
+		{
+			"heading": [
+				-0.2495,
+				-0.0046,
+				-0.9684
+			],
+			"look_seed": 147594,
+			"morph": 0,
+			"position": [
+				0.866,
+				1.3814,
+				-0.5646
+			],
+			"species": "otocinclus"
+		},
+		{
+			"heading": [
+				-0.7467,
+				0.1745,
+				-0.6418
+			],
+			"look_seed": 930118,
+			"morph": 0,
+			"position": [
+				0.3114,
+				1.8347,
+				-0.6417
+			],
+			"species": "otocinclus"
+		}
+	],
+	"format": 1,
+	"name": "Community Tank",
+	"order": 1,
+	"saved_at": 0,
+	"tank": {
+		"current": 0.35,
+		"custom_size": [
+			12.0,
+			6.0,
+			5.0
+		],
+		"preset": "MEDIUM",
+		"substrate_seed": 7
+	}
+}

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Desert"
+weight = 1
+strata_color = Color(0.6, 0.42, 0.28, 0.85)
+strata_spacing = 0.1
+strata_width = 0.35
+strata_warp = 0.5
+dot2_color = Color(0.56, 0.44, 0.3, 0.7)
+dot2_density = 20
+dot2_size = 0.08
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Pale"
+weight = 0.7
+primary_color = Color(0.8, 0.72, 0.6, 1)
+strata_color = Color(0.68, 0.58, 0.46, 0.8)
+strata_spacing = 0.09
+strata_width = 0.3
+strata_warp = 0.4
+
+[resource]
+script = ExtResource("1_item")
+id = "sandstone_ledge"
+display_name = "Sandstone Ledge"
+category = 0
+shape = 1
+size = Vector3(2.6, 1.5, 1.8)
+primary_color = Color(0.7, 0.56, 0.4, 1)
+secondary_color = Color(0.4, 0.5, 0.3, 1)
+variants = 4
+scale_variation = 0.12
+sink = 0.05
+layers = 5
+face_moss = false
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

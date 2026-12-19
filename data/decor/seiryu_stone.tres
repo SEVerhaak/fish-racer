@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Blue Grey"
+weight = 1
+vein_color = Color(0.86, 0.87, 0.86, 1)
+vein_scale = 1.6
+vein_width = 0.025
+dot2_color = Color(0.3, 0.32, 0.35, 0.8)
+dot2_density = 18
+dot2_size = 0.1
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Dark"
+weight = 0.6
+primary_color = Color(0.26, 0.28, 0.31, 1)
+vein_color = Color(0.8, 0.82, 0.82, 1)
+vein_scale = 2.2
+vein_width = 0.02
+
+[resource]
+script = ExtResource("1_item")
+id = "seiryu_stone"
+display_name = "Seiryu Stone"
+category = 0
+shape = 0
+size = Vector3(1.8, 2.4, 1.5)
+primary_color = Color(0.4, 0.43, 0.47, 1)
+secondary_color = Color(0.3, 0.45, 0.25, 1)
+variants = 6
+scale_variation = 0.3
+sink = 0.1
+bumpiness = 0.7
+face_moss = false
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

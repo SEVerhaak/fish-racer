@@ -1,0 +1,459 @@
+{
+	"decor": [
+		{
+			"base_floor": 0.740279957616949,
+			"id": "castle",
+			"look_seed": 78352,
+			"morph": 0,
+			"transform": [
+				0.9553,
+				0.0,
+				-0.2955,
+				0.0,
+				1.0,
+				0.0,
+				0.2955,
+				0.0,
+				0.9553,
+				-1.6,
+				0.6626,
+				-0.6
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.557008337165261,
+			"id": "treasure_chest",
+			"look_seed": 324876,
+			"morph": 0,
+			"transform": [
+				0.8776,
+				0.0,
+				0.4794,
+				0.0,
+				1.0,
+				0.0,
+				-0.4794,
+				0.0,
+				0.8776,
+				2.0,
+				0.4854,
+				0.4
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.94314647008225,
+			"id": "quartz_cluster",
+			"look_seed": 966524,
+			"morph": 2,
+			"transform": [
+				0.9785,
+				0.0,
+				0.0,
+				0.0,
+				0.9785,
+				0.0,
+				0.0,
+				0.0,
+				0.9785,
+				2.8,
+				0.8687,
+				-1.1
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.528052797169678,
+			"id": "quartz_cluster",
+			"look_seed": 994702,
+			"morph": 1,
+			"transform": [
+				1.0126,
+				0.0,
+				0.0,
+				0.0,
+				1.0126,
+				0.0,
+				0.0,
+				0.0,
+				1.0126,
+				-3.2,
+				0.4429,
+				1.0
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.458612606063973,
+			"id": "pebble_pile",
+			"look_seed": 290706,
+			"morph": 1,
+			"transform": [
+				1.1857,
+				0.0,
+				0.0,
+				0.0,
+				1.1857,
+				0.0,
+				0.0,
+				0.0,
+				1.1857,
+				0.2,
+				0.4502,
+				1.2
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.557447716727344,
+			"id": "grass_tuft",
+			"look_seed": 900344,
+			"morph": 0,
+			"transform": [
+				-0.5905,
+				0.0,
+				-0.5409,
+				0.0,
+				0.8008,
+				0.0,
+				0.5409,
+				0.0,
+				-0.5905,
+				-0.4475,
+				0.4981,
+				0.2299
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.511098974258967,
+			"id": "stem_plant",
+			"look_seed": 503366,
+			"morph": 2,
+			"transform": [
+				1.0147,
+				0.0,
+				0.0,
+				0.0,
+				1.0147,
+				0.0,
+				0.0,
+				0.0,
+				1.0147,
+				3.4,
+				0.3009,
+				1.4
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.886125951039861,
+			"id": "air_stone",
+			"look_seed": 597792,
+			"morph": 0,
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				-0.2,
+				0.8472,
+				-1.4
+			],
+			"variant": 0
+		}
+	],
+	"description": "A small tank with a castle, a bubbling treasure chest and crystals. Mickey Mouse platies guard the gold.",
+	"fish": [
+		{
+			"heading": [
+				-0.9762,
+				0.1781,
+				-0.1239
+			],
+			"look_seed": 787254,
+			"morph": 2,
+			"position": [
+				1.9533,
+				3.2594,
+				-0.2643
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				-0.8268,
+				-0.5299,
+				0.1886
+			],
+			"look_seed": 414672,
+			"morph": 2,
+			"position": [
+				-2.3714,
+				2.5751,
+				0.426
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				-0.8979,
+				0.043,
+				-0.4381
+			],
+			"look_seed": 362035,
+			"morph": 2,
+			"position": [
+				-1.2313,
+				3.2452,
+				-0.1037
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				0.8672,
+				0.4947,
+				0.0567
+			],
+			"look_seed": 795578,
+			"morph": 2,
+			"position": [
+				-2.2415,
+				2.824,
+				-1.0195
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				-0.4598,
+				0.5736,
+				-0.6779
+			],
+			"look_seed": 919090,
+			"morph": 0,
+			"position": [
+				2.2833,
+				1.8489,
+				0.6509
+			],
+			"species": "cherry_barb"
+		},
+		{
+			"heading": [
+				-0.6723,
+				0.5396,
+				-0.5067
+			],
+			"look_seed": 204164,
+			"morph": 0,
+			"position": [
+				2.3897,
+				3.056,
+				-0.6221
+			],
+			"species": "cherry_barb"
+		},
+		{
+			"heading": [
+				0.5336,
+				0.5736,
+				-0.6215
+			],
+			"look_seed": 623325,
+			"morph": 1,
+			"position": [
+				1.5551,
+				2.6264,
+				-0.1372
+			],
+			"species": "cherry_barb"
+		},
+		{
+			"heading": [
+				0.6704,
+				0.5736,
+				-0.4707
+			],
+			"look_seed": 219860,
+			"morph": 1,
+			"position": [
+				1.5718,
+				2.1717,
+				0.297
+			],
+			"species": "cherry_barb"
+		},
+		{
+			"heading": [
+				0.4942,
+				0.5736,
+				-0.6533
+			],
+			"look_seed": 272626,
+			"morph": 0,
+			"position": [
+				1.7221,
+				2.2826,
+				-0.1004
+			],
+			"species": "cherry_barb"
+		},
+		{
+			"heading": [
+				-0.8154,
+				0.5736,
+				0.078
+			],
+			"look_seed": 304747,
+			"morph": 0,
+			"position": [
+				-1.1589,
+				2.2345,
+				0.5665
+			],
+			"species": "cherry_barb"
+		},
+		{
+			"heading": [
+				-0.3185,
+				-0.5736,
+				0.7547
+			],
+			"look_seed": 564794,
+			"morph": 0,
+			"position": [
+				-2.2636,
+				3.0541,
+				-0.1411
+			],
+			"species": "ember_tetra"
+		},
+		{
+			"heading": [
+				0.4281,
+				-0.5736,
+				0.6984
+			],
+			"look_seed": 642688,
+			"morph": 0,
+			"position": [
+				-2.6779,
+				2.3573,
+				0.1251
+			],
+			"species": "ember_tetra"
+		},
+		{
+			"heading": [
+				0.9589,
+				-0.0791,
+				0.2723
+			],
+			"look_seed": 902091,
+			"morph": 0,
+			"position": [
+				-2.2194,
+				1.8346,
+				0.407
+			],
+			"species": "ember_tetra"
+		},
+		{
+			"heading": [
+				-0.18,
+				-0.5736,
+				0.7991
+			],
+			"look_seed": 595700,
+			"morph": 0,
+			"position": [
+				-2.4192,
+				2.7855,
+				-0.0329
+			],
+			"species": "ember_tetra"
+		},
+		{
+			"heading": [
+				-0.9936,
+				0.1068,
+				0.0359
+			],
+			"look_seed": 684447,
+			"morph": 0,
+			"position": [
+				-1.0229,
+				2.9404,
+				-0.6184
+			],
+			"species": "ember_tetra"
+		},
+		{
+			"heading": [
+				0.0581,
+				-0.5726,
+				0.8178
+			],
+			"look_seed": 522845,
+			"morph": 0,
+			"position": [
+				-2.6839,
+				2.8868,
+				-0.2535
+			],
+			"species": "ember_tetra"
+		},
+		{
+			"heading": [
+				-0.4364,
+				-0.3962,
+				0.8078
+			],
+			"look_seed": 41808,
+			"morph": 0,
+			"position": [
+				-2.3794,
+				3.0023,
+				-0.5541
+			],
+			"species": "ember_tetra"
+		},
+		{
+			"heading": [
+				-0.0336,
+				-0.455,
+				0.8899
+			],
+			"look_seed": 278412,
+			"morph": 0,
+			"position": [
+				-2.7429,
+				2.6454,
+				-0.1359
+			],
+			"species": "ember_tetra"
+		}
+	],
+	"format": 1,
+	"name": "Treasure Lagoon",
+	"order": 6,
+	"saved_at": 0,
+	"tank": {
+		"current": 0.35,
+		"custom_size": [
+			12.0,
+			6.0,
+			5.0
+		],
+		"preset": "SMALL",
+		"substrate_seed": 7
+	}
+}

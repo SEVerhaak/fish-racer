@@ -13,6 +13,10 @@ var uid := 0
 ## Sand height under the piece when it was placed, in tank space. Used to
 ## re-seat it when the tank is rebuilt.
 var base_floor := 0.0
+## Which of the item's color forms this piece has. -1 picks one at random.
+var morph := -1
+## Seeds this piece's own small differences in color and markings. -1 picks one.
+var look_seed := -1
 
 var mesh_instance: MeshInstance3D
 var body: StaticBody3D
@@ -24,11 +28,16 @@ var _bubble_check := 0.0
 
 
 func _ready() -> void:
-	var mesh := DecorMeshBuilder.get_mesh(item, variant)
+	var rng := GameRandom.make()
+	if morph < 0:
+		morph = item.pick_morph(rng)
+	if look_seed < 0:
+		look_seed = rng.randi() % 1000000
+	var mesh := DecorMeshBuilder.get_mesh(item, variant, morph)
 	mesh_instance = MeshInstance3D.new()
 	mesh_instance.name = "Mesh"
 	mesh_instance.mesh = mesh
-	mesh_instance.material_override = DecorMeshBuilder.get_material(item)
+	mesh_instance.material_override = DecorMeshBuilder.make_material(item, morph, look_seed)
 	add_child(mesh_instance)
 
 	body = MeshUtil.static_body(get_collision_layer(), "Body")
@@ -67,6 +76,8 @@ func _process(delta: float) -> void:
 		return
 	var rise := maxf(0.2, manager.tank.get_global_water_aabb().end.y - _bubbles.global_position.y)
 	var lifetime := (-BUBBLE_SPEED + sqrt(BUBBLE_SPEED * BUBBLE_SPEED + 2.0 * BUBBLE_LIFT * rise)) / BUBBLE_LIFT
+	# Bubbles drift downstream a little on their way up.
+	_bubbles.gravity = Vector3(0.0, BUBBLE_LIFT, 0.0) + manager.tank.get_current_drift() * 0.6
 	if absf(_bubbles.lifetime - lifetime) > 0.05:
 		_bubbles.lifetime = lifetime
 		_bubbles.amount = clampi(roundi(lifetime * 14.0), 8, 80)
@@ -147,4 +158,4 @@ func get_hide_entry() -> Vector3:
 
 ## Everything needed to recreate this piece, for undo and saving.
 func get_state() -> Dictionary:
-	return {"uid": uid, "item": item, "variant": variant, "transform": global_transform, "base_floor": base_floor}
+	return {"uid": uid, "item": item, "variant": variant, "transform": global_transform, "base_floor": base_floor, "morph": morph, "look_seed": look_seed}

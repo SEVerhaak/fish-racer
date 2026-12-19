@@ -3,21 +3,27 @@ class_name DecorMeshBuilder
 ## Builds low-poly, flat-shaded decor meshes from a DecorItem.
 ##
 ## Every mesh stands on y = 0 and is roughly centred on x = z = 0.
-## Meshes are cached per item and variant, so identical pieces share one.
+## Meshes are cached per item, variant and color form, so identical pieces
+## share one. Leaves carry UV for the leaf markings (see
+## decor_pattern.gdshaderinc); everything else has UV.x = NO_UV.x.
 
 const PLANT_SHADER := preload("res://shaders/plant_sway.gdshader")
 const STATIC_SHADER := preload("res://shaders/underwater_static.gdshader")
+
+## UV for everything that isn't a leaf.
+const NO_UV := Vector2(-10.0, 0.0)
+enum LeafShape { BLADE, OVAL, RIBBON }
 
 static var _meshes := {}
 static var _parts := {}
 static var _materials := {}
 
 
-static func get_mesh(item: DecorItem, variant: int) -> ArrayMesh:
-	var key := "%d:%d" % [item.get_instance_id(), variant]
+static func get_mesh(item: DecorItem, variant: int, morph := 0) -> ArrayMesh:
+	var key := "%d:%d:%d" % [item.get_instance_id(), variant, morph]
 	if not _meshes.has(key):
 		var parts := []
-		_meshes[key] = build(item, variant, parts)
+		_meshes[key] = build(item, variant, parts, morph)
 		_parts[key] = parts
 	return _meshes[key]
 
@@ -26,24 +32,37 @@ static func get_mesh(item: DecorItem, variant: int) -> ArrayMesh:
 ## Empty for pieces that are a single part.
 static func get_parts(item: DecorItem, variant: int) -> Array:
 	get_mesh(item, variant)
-	return _parts["%d:%d" % [item.get_instance_id(), variant]]
+	return _parts["%d:%d:0" % [item.get_instance_id(), variant]]
 
 
-## One shared material per item: swaying plants get the sway shader.
+## The material for a catalog icon: the first color form, no variation.
 static func get_material(item: DecorItem) -> Material:
 	var key := item.get_instance_id()
 	if not _materials.has(key):
-		if item.sway > 0.0:
-			var mat := ShaderMaterial.new()
-			mat.shader = PLANT_SHADER
-			mat.set_shader_parameter("sway", item.sway)
-			mat.set_shader_parameter("plant_height", maxf(item.size.y, 0.1))
-			_materials[key] = mat
-		else:
-			var mat := ShaderMaterial.new()
-			mat.shader = STATIC_SHADER
-			_materials[key] = mat
+		_materials[key] = make_material(item, 0, 0, false)
 	return _materials[key]
+
+
+## The material for one placed piece: swaying plants get the sway shader.
+## Its color form's markings, and its own small differences from `look_seed`.
+static func make_material(item: DecorItem, morph: int, look_seed: int, vary := true) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	if item.sway > 0.0:
+		mat.shader = PLANT_SHADER
+		mat.set_shader_parameter("sway", item.sway)
+		mat.set_shader_parameter("plant_height", maxf(item.size.y, 0.1))
+	else:
+		mat.shader = STATIC_SHADER
+	var pattern := item.get_pattern(morph)
+	for key: String in pattern.get_uniforms():
+		mat.set_shader_parameter(key, pattern.get(key))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(look_seed) ^ 0x2545f491
+	var cv := item.color_variation if vary else 0.0
+	mat.set_shader_parameter("seed", float(look_seed % 1000) if vary else 0.0)
+	mat.set_shader_parameter("hue_shift", rng.randf_range(-0.02, 0.02) * cv)
+	mat.set_shader_parameter("value_scale", 1.0 + rng.randf_range(-0.12, 0.12) * cv)
+	return mat
 
 
 static func clear_cache() -> void:
@@ -53,11 +72,20 @@ static func clear_cache() -> void:
 
 
 ## `parts`, if given, collects the points of each solid part separately.
-static func build(item: DecorItem, variant: int, parts := []) -> ArrayMesh:
+## `morph` picks the color form, which may replace the item's two colors.
+static func build(item: DecorItem, variant: int, parts := [], morph := 0) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(item.id) + variant * 7919
+	var pattern := item.get_pattern(morph)
+	if pattern.primary_color.a > 0.0 or pattern.secondary_color.a > 0.0:
+		item = item.duplicate()
+		if pattern.primary_color.a > 0.0:
+			item.primary_color = pattern.primary_color
+		if pattern.secondary_color.a > 0.0:
+			item.secondary_color = pattern.secondary_color
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_uv(NO_UV)
 	match item.shape:
 		DecorItem.Shape.ROCK:
 			_add_rock(st, item.size, Transform3D.IDENTITY, item, rng)
@@ -85,14 +113,34 @@ static func build(item: DecorItem, variant: int, parts := []) -> ArrayMesh:
 			_add_stem_plant(st, item, rng)
 		DecorItem.Shape.TREASURE_CHEST:
 			_add_treasure_chest(st, item, rng)
+		DecorItem.Shape.QUARTZ:
+			_add_quartz(st, item, rng)
+		DecorItem.Shape.PEBBLES:
+			_add_pebbles(st, item, rng)
+		DecorItem.Shape.ANUBIAS:
+			_add_anubias(st, item, rng)
+		DecorItem.Shape.VALLISNERIA:
+			_add_vallisneria(st, item, rng)
+		DecorItem.Shape.TIGER_LOTUS:
+			_add_tiger_lotus(st, item, rng)
+		DecorItem.Shape.CRYPTOCORYNE:
+			_add_cryptocoryne(st, item, rng)
+		DecorItem.Shape.CABOMBA:
+			_add_stem_plant(st, item, rng, 6, 0.36, 0.06, 0.11, 1.15, 0.25, Vector2i(6, 8))
+		DecorItem.Shape.HAIRGRASS:
+			_add_grass_tuft(st, item, rng, Vector2i(70, 95), 0.46, Vector2(0.012, 0.02), 2)
 	return st.commit()
 
 
 # --- Rocks -------------------------------------------------------------------
 
 ## A lumpy icosphere, flattened underneath so it sits on the sand.
-## `bumpiness` is how far the surface wanders in and out, as a fraction.
-static func _add_rock(st: SurfaceTool, size: Vector3, xform: Transform3D, item: DecorItem, rng: RandomNumberGenerator, moss := true, bumpiness := 0.45) -> void:
+## `bumpiness` is how far the surface wanders in and out, as a fraction;
+## below 0 it's the item's own. `base_color` replaces the primary color.
+static func _add_rock(st: SurfaceTool, size: Vector3, xform: Transform3D, item: DecorItem, rng: RandomNumberGenerator, moss := true, bumpiness := -1.0, base_color := Color(0, 0, 0, 0)) -> void:
+	if bumpiness < 0.0:
+		bumpiness = item.bumpiness
+	var primary := base_color if base_color.a > 0.0 else item.primary_color
 	var sphere := _icosphere()
 	var verts: PackedVector3Array = sphere[0]
 	var faces: PackedInt32Array = sphere[1]
@@ -126,8 +174,8 @@ static func _add_rock(st: SurfaceTool, size: Vector3, xform: Transform3D, item: 
 		if n.dot(mid - center) < 0.0:
 			n = -n
 		n = n.normalized()
-		var color := MeshUtil.jitter(item.primary_color, rng, 0.06)
-		if moss and n.y > 0.55 and rng.randf() < 0.55:
+		var color := MeshUtil.jitter(primary, rng, 0.06)
+		if moss and item.face_moss and n.y > 0.55 and rng.randf() < 0.55:
 			color = MeshUtil.jitter(item.secondary_color, rng, 0.05)
 		MeshUtil.add_flat_tri(st, a, b, c, mid - center, color)
 
@@ -160,9 +208,9 @@ static func _add_rock_arch(st: SurfaceTool, item: DecorItem, rng: RandomNumberGe
 
 static func _add_slate_stack(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
 	var y := 0.0
-	var count := 3
+	var count := item.layers
 	for i in count:
-		var shrink := 1.0 - i * 0.18
+		var shrink := 1.0 - i * (0.54 / count)
 		var slab := Vector3(item.size.x * shrink * rng.randf_range(0.85, 1.0), item.size.y / count * rng.randf_range(0.8, 1.05), item.size.z * shrink * rng.randf_range(0.85, 1.0))
 		var basis := Basis(Vector3.UP, rng.randf_range(-0.5, 0.5))
 		var offset := Vector3(rng.randf_range(-0.12, 0.12) * item.size.x, y, rng.randf_range(-0.12, 0.12) * item.size.z)
@@ -341,7 +389,7 @@ static func _add_moss_ball(st: SurfaceTool, item: DecorItem, rng: RandomNumberGe
 	var half := item.size * 0.5
 	for i in verts.size():
 		var v := verts[i] * (1.0 + rng.randf_range(-0.07, 0.07))
-		verts[i] = Vector3(v.x * half.x, (v.y + 0.85) * half.y, v.z * half.z)
+		verts[i] = Vector3(v.x * half.x, maxf(v.y + 0.85, 0.0) * half.y, v.z * half.z)
 	var center := Vector3(0, half.y * 0.85, 0)
 	for f in range(0, faces.size(), 3):
 		var a := verts[faces[f]]
@@ -369,8 +417,10 @@ static func _add_java_fern(st: SurfaceTool, item: DecorItem, rng: RandomNumberGe
 
 ## Upright stems with pairs of small leaves, green at the bottom and red
 ## towards the top, like a stem plant growing towards the light.
-static func _add_stem_plant(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
-	var stems := rng.randi_range(5, 7)
+## Upright stems with leaves in whorls of `per_node` at every node. Two big
+## leaves per node is a Ludwigia; six fine needles a Cabomba.
+static func _add_stem_plant(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator, per_node := 2, leaf_len := 0.42, leaf_w := 0.2, spacing := 0.17, leaf_lean := 0.95, leaf_droop := 0.35, stem_range := Vector2i(5, 7)) -> void:
+	var stems := rng.randi_range(stem_range.x, stem_range.y)
 	for i in stems:
 		var angle := rng.randf() * TAU
 		var base := Vector3(cos(angle), 0.0, sin(angle)) * sqrt(rng.randf()) * item.size.x * 0.3
@@ -378,18 +428,19 @@ static func _add_stem_plant(st: SurfaceTool, item: DecorItem, rng: RandomNumberG
 		var lean := Vector3(rng.randf_range(-0.12, 0.12), 0.0, rng.randf_range(-0.12, 0.12)) * height
 		var top := base + Vector3(0, height, 0) + lean
 		_add_tube(st, base, top, 0.025, 0.015, 3, item.secondary_color.darkened(0.2), rng, false, false)
-		var nodes := int(height / 0.17)
+		var nodes := int(height / spacing)
 		var turn := rng.randf() * TAU
 		for j in range(1, nodes + 1):
 			var t := float(j) / (nodes + 1)
 			var at := base.lerp(top, t)
 			var color0 := item.secondary_color.lerp(item.primary_color, t)
 			var color1 := item.secondary_color.lerp(item.primary_color, minf(t + 0.25, 1.0))
-			turn += PI * 0.5
-			for side in [0.0, PI]:
-				var out := Vector3(cos(turn + side), 0.0, sin(turn + side))
+			turn += PI / per_node
+			for k in per_node:
+				var a := turn + TAU * k / per_node
+				var out := Vector3(cos(a), 0.0, sin(a))
 				var size := lerpf(1.0, 0.7, t)
-				_add_leaf_colored(st, at, out, 0.95, 0.35, 0.42 * size, 0.2 * size, 2, color0, color1, rng)
+				_add_leaf_colored(st, at, out, leaf_lean, leaf_droop, leaf_len * size, leaf_w * size, 2, color0, color1, rng)
 
 
 
@@ -405,28 +456,31 @@ static func _add_sword_plant(st: SurfaceTool, item: DecorItem, rng: RandomNumber
 		_add_leaf(st, out * 0.08, out, lean, 0.45, length, width, 5, item, rng)
 
 
-## A clump of short, thin blades.
-static func _add_grass_tuft(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
-	var count := rng.randi_range(18, 26)
+## A clump of short, thin blades. Many fine, widely spread blades make a
+## carpet of hairgrass.
+static func _add_grass_tuft(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator, count_range := Vector2i(18, 26), spread := 0.32, width_range := Vector2(0.04, 0.07), segments := 3) -> void:
+	var count := rng.randi_range(count_range.x, count_range.y)
 	for i in count:
 		var angle := rng.randf() * TAU
-		var dist := sqrt(rng.randf()) * item.size.x * 0.32
+		var dist := sqrt(rng.randf()) * item.size.x * spread
 		var out := Vector3(cos(angle), 0.0, sin(angle))
 		var base := out * dist
 		var length := item.size.y * rng.randf_range(0.5, 1.0)
-		var width := item.size.x * rng.randf_range(0.04, 0.07)
-		_add_leaf(st, base, out.rotated(Vector3.UP, rng.randf_range(-0.6, 0.6)), rng.randf_range(0.05, 0.3), 0.5, length, width, 3, item, rng)
+		var width := item.size.x * rng.randf_range(width_range.x, width_range.y)
+		_add_leaf(st, base, out.rotated(Vector3.UP, rng.randf_range(-0.6, 0.6)), rng.randf_range(0.05, 0.3), 0.5, length, width, segments, item, rng)
 
 
 ## A tapering leaf blade with a crease down the middle. It starts `lean`
 ## radians off vertical and bends `droop` radians further by the tip.
 ## Darker at the base, lighter at the tip.
-static func _add_leaf(st: SurfaceTool, base: Vector3, out: Vector3, lean: float, droop: float, length: float, width: float, segments: int, item: DecorItem, rng: RandomNumberGenerator) -> void:
-	_add_leaf_colored(st, base, out, lean, droop, length, width, segments, item.secondary_color, item.primary_color, rng)
+static func _add_leaf(st: SurfaceTool, base: Vector3, out: Vector3, lean: float, droop: float, length: float, width: float, segments: int, item: DecorItem, rng: RandomNumberGenerator, shape := LeafShape.BLADE) -> void:
+	_add_leaf_colored(st, base, out, lean, droop, length, width, segments, item.secondary_color, item.primary_color, rng, shape)
 
 
-## The same leaf, going from `base_color` to `tip_color`.
-static func _add_leaf_colored(st: SurfaceTool, base: Vector3, out: Vector3, lean: float, droop: float, length: float, width: float, segments: int, base_color: Color, tip_color: Color, rng: RandomNumberGenerator) -> void:
+## The same leaf, going from `base_color` to `tip_color`. `shape` is its
+## outline: a BLADE tapers from the base, an OVAL is widest in the middle,
+## a RIBBON keeps its width up to a rounded tip.
+static func _add_leaf_colored(st: SurfaceTool, base: Vector3, out: Vector3, lean: float, droop: float, length: float, width: float, segments: int, base_color: Color, tip_color: Color, rng: RandomNumberGenerator, shape := LeafShape.BLADE) -> void:
 	var side := Vector3.UP.cross(out).normalized()
 	var points := []
 	var c := base
@@ -436,16 +490,148 @@ static func _add_leaf_colored(st: SurfaceTool, base: Vector3, out: Vector3, lean
 		var along := Vector3.UP * cos(tilt) + out * sin(tilt)
 		if j > 0:
 			c += along * (length / segments)
-		var w := width * (1.0 - t) * (0.6 + 0.4 * sin(PI * minf(t * 1.6 + 0.2, 1.0)))
+		var w: float
+		match shape:
+			LeafShape.OVAL:
+				w = width * pow(maxf(sin(PI * (0.06 + 0.94 * t)), 0.0), 0.7)
+			LeafShape.RIBBON:
+				w = width * (1.0 if t < 0.85 else lerpf(1.0, 0.25, (t - 0.85) / 0.15))
+			_:
+				w = width * (1.0 - t) * (0.6 + 0.4 * sin(PI * minf(t * 1.6 + 0.2, 1.0)))
 		var normal := along.cross(side).normalized()
-		points.append([c, c - side * w * 0.5, c + side * w * 0.5, c + normal * w * 0.18])
+		points.append([c, c - side * w * 0.5, c + side * w * 0.5, c + normal * w * 0.18, t])
 	for j in segments:
 		var a: Array = points[j]
 		var b: Array = points[j + 1]
 		var t := (j + 0.5) / segments
+		var ta: float = a[4]
+		var tb: float = b[4]
 		var color := MeshUtil.jitter(base_color.lerp(tip_color, t), rng, 0.04)
-		MeshUtil.add_double_quad(st, a[1], a[3], b[3], b[1], color, color.darkened(0.15))
-		MeshUtil.add_double_quad(st, a[3], a[2], b[2], b[3], color.lightened(0.05), color.darkened(0.1))
+		_leaf_quad(st, a[1], a[3], b[3], b[1], Vector2(ta, -1), Vector2(ta, 0), Vector2(tb, 0), Vector2(tb, -1), color, color.darkened(0.15))
+		_leaf_quad(st, a[3], a[2], b[2], b[3], Vector2(ta, 0), Vector2(ta, 1), Vector2(tb, 1), Vector2(tb, 0), color.lightened(0.05), color.darkened(0.1))
+	st.set_uv(NO_UV)
+
+
+## A leaf quad, seen from both sides, with leaf UV on its corners.
+static func _leaf_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, ua: Vector2, ub: Vector2, uc: Vector2, ud: Vector2, color: Color, back_color: Color) -> void:
+	var n := (b - a).cross(c - a)
+	if n.length_squared() < 1e-14:
+		n = (c - a).cross(d - a)
+	_uv_tri(st, a, b, c, ua, ub, uc, n, color)
+	_uv_tri(st, a, c, d, ua, uc, ud, n, color)
+	_uv_tri(st, a, b, c, ua, ub, uc, -n, back_color)
+	_uv_tri(st, a, c, d, ua, uc, ud, -n, back_color)
+
+
+static func _uv_tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, ua: Vector2, ub: Vector2, uc: Vector2, facing: Vector3, color: Color) -> void:
+	var n := (b - a).cross(c - a)
+	if n.length_squared() < 1e-14:
+		return
+	if n.dot(facing) < 0.0:
+		var tmp := b
+		b = c
+		c = tmp
+		var tu := ub
+		ub = uc
+		uc = tu
+		n = -n
+	st.set_color(color)
+	st.set_normal(n.normalized())
+	st.set_uv(ua)
+	st.add_vertex(a)
+	st.set_uv(uc)
+	st.add_vertex(c)
+	st.set_uv(ub)
+	st.add_vertex(b)
+
+
+# --- New plants ------------------------------------------------------------------
+
+## Anubias: tough, broad oval leaves on short stalks, from a creeping root.
+static func _add_anubias(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
+	var root_len := item.size.x * 0.3
+	_add_tube(st, Vector3(-root_len, 0.05, 0), Vector3(root_len, 0.07, rng.randf_range(-0.1, 0.1)), 0.07, 0.06, 5, item.secondary_color.lerp(Color(0.3, 0.25, 0.15), 0.6), rng)
+	st.set_uv(NO_UV)
+	var count := rng.randi_range(6, 9)
+	for i in count:
+		var angle := TAU * i / count + rng.randf_range(-0.35, 0.35)
+		var out := Vector3(cos(angle), 0.0, sin(angle))
+		var base := Vector3(rng.randf_range(-root_len, root_len), 0.08, 0.0)
+		var stalk := item.size.y * rng.randf_range(0.3, 0.55)
+		var tilt := rng.randf_range(0.35, 0.8)
+		var tip := base + (Vector3.UP * cos(tilt) + out * sin(tilt)) * stalk
+		_add_tube(st, base, tip, 0.025, 0.018, 3, item.secondary_color, rng, false, false)
+		var length := item.size.x * rng.randf_range(0.3, 0.42)
+		_add_leaf(st, tip, out, rng.randf_range(0.9, 1.3), 0.25, length, length * 0.62, 5, item, rng, LeafShape.OVAL)
+
+
+## Vallisneria: tall, narrow ribbons that bend over near the top.
+static func _add_vallisneria(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
+	var count := rng.randi_range(11, 16)
+	for i in count:
+		var angle := rng.randf() * TAU
+		var base := Vector3(cos(angle), 0.0, sin(angle)) * sqrt(rng.randf()) * item.size.x * 0.22
+		var out := Vector3(cos(angle + rng.randf_range(-0.8, 0.8)), 0.0, sin(angle + rng.randf_range(-0.8, 0.8)))
+		var length := item.size.y * rng.randf_range(0.6, 1.0)
+		_add_leaf(st, base, out, rng.randf_range(0.02, 0.1), rng.randf_range(0.15, 0.45), length, item.size.x * rng.randf_range(0.06, 0.085), 9, item, rng, LeafShape.RIBBON)
+
+
+## Tiger lotus: big, round leaves held out flat on long, thin stalks.
+static func _add_tiger_lotus(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
+	var count := rng.randi_range(5, 7)
+	for i in count:
+		var angle := TAU * i / count + rng.randf_range(-0.4, 0.4)
+		var out := Vector3(cos(angle), 0.0, sin(angle))
+		var low := i < 2
+		var height := item.size.y * (rng.randf_range(0.1, 0.22) if low else rng.randf_range(0.35, 0.8))
+		var tip := out * item.size.x * rng.randf_range(0.08, 0.2) + Vector3(0, height, 0)
+		_add_tube(st, Vector3.ZERO, tip, 0.025, 0.018, 3, item.secondary_color.darkened(0.15), rng, false, false)
+		var length := item.size.x * rng.randf_range(0.38, 0.5)
+		_add_leaf(st, tip, out, rng.randf_range(1.25, 1.45), 0.12, length, length * 0.85, 5, item, rng, LeafShape.OVAL)
+
+
+## Cryptocoryne: a low rosette of wavy, pointed oval leaves.
+static func _add_cryptocoryne(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
+	var count := rng.randi_range(8, 12)
+	for i in count:
+		var angle := TAU * i / count + rng.randf_range(-0.3, 0.3)
+		var out := Vector3(cos(angle), 0.0, sin(angle))
+		var length := item.size.y * rng.randf_range(0.65, 1.0)
+		_add_leaf(st, out * 0.04, out, rng.randf_range(0.2, 0.6), 0.5, length, length * rng.randf_range(0.28, 0.36), 5, item, rng, LeafShape.OVAL)
+
+
+# --- New rocks -------------------------------------------------------------------
+
+## A cluster of six-sided crystals with pointed tips, on a lumpy base.
+static func _add_quartz(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
+	var s := item.size
+	_add_rock(st, Vector3(s.x * 0.75, s.y * 0.2, s.z * 0.75), Transform3D.IDENTITY, item, rng, false, 0.3, item.secondary_color.darkened(0.25))
+	var count := rng.randi_range(5, 8)
+	for i in count:
+		var angle := rng.randf() * TAU
+		var out := Vector3(cos(angle), 0.0, sin(angle))
+		var base := out * rng.randf_range(0.0, 0.22) * s.x + Vector3(0, s.y * 0.06, 0)
+		var tilt := 0.05 if i == 0 else rng.randf_range(0.2, 0.65)
+		var dir := Vector3.UP * cos(tilt) + out * sin(tilt)
+		var height := s.y * (0.95 if i == 0 else rng.randf_range(0.35, 0.8))
+		var r := s.x * (0.12 if i == 0 else rng.randf_range(0.06, 0.1))
+		var color := MeshUtil.jitter(item.primary_color.lerp(item.secondary_color, rng.randf() * 0.6), rng, 0.04)
+		var shoulder := base + dir * height * 0.78
+		_add_tube(st, base, shoulder, r, r, 6, color, rng, true, false, rng.randf() * TAU)
+		_add_tube(st, shoulder, base + dir * height, r, 0.0, 6, color.lightened(0.08), rng, false, false, 0.0)
+
+
+## A loose heap of small, smooth pebbles in mixed colors.
+static func _add_pebbles(st: SurfaceTool, item: DecorItem, rng: RandomNumberGenerator) -> void:
+	var s := item.size
+	var count := rng.randi_range(10, 15)
+	for i in count:
+		var angle := rng.randf() * TAU
+		var dist := sqrt(rng.randf()) * 0.4
+		var pos := Vector3(cos(angle) * dist * s.x, 0.0, sin(angle) * dist * s.z)
+		var size := Vector3(rng.randf_range(0.18, 0.32) * s.x, rng.randf_range(0.5, 1.0) * s.y, rng.randf_range(0.15, 0.28) * s.z)
+		var color := item.primary_color.lerp(item.secondary_color, rng.randf())
+		_add_rock(st, size, Transform3D(Basis(Vector3.UP, rng.randf() * TAU), pos), item, rng, false, 0.12, color)
 
 
 # --- Shared shapes -------------------------------------------------------------

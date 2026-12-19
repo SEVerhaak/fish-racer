@@ -1,0 +1,807 @@
+{
+	"decor": [
+		{
+			"base_floor": 0.755355903605164,
+			"id": "driftwood",
+			"look_seed": 228032,
+			"morph": 2,
+			"transform": [
+				0.8975,
+				0.0,
+				-0.2776,
+				0.0,
+				0.9395,
+				0.0,
+				0.2776,
+				0.0,
+				0.8975,
+				-3.0,
+				0.6436,
+				-1.4
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.890440005570866,
+			"id": "driftwood",
+			"look_seed": 577958,
+			"morph": 0,
+			"transform": [
+				0.916,
+				0.0,
+				0.3873,
+				0.0,
+				0.9945,
+				0.0,
+				-0.3873,
+				0.0,
+				0.916,
+				2.8,
+				0.7684,
+				-2.0
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.885202689357864,
+			"id": "sword_plant",
+			"look_seed": 420479,
+			"morph": 0,
+			"transform": [
+				0.8679,
+				0.0,
+				0.0,
+				0.0,
+				0.8679,
+				0.0,
+				0.0,
+				0.0,
+				0.8679,
+				-6.6,
+				0.6572,
+				-2.2
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.871136704637695,
+			"id": "sword_plant",
+			"look_seed": 306619,
+			"morph": 1,
+			"transform": [
+				0.9152,
+				0.0,
+				0.0,
+				0.0,
+				0.9152,
+				0.0,
+				0.0,
+				0.0,
+				0.9152,
+				6.6,
+				0.6304,
+				-2.2
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.741225286922778,
+			"id": "tiger_lotus",
+			"look_seed": 108884,
+			"morph": 0,
+			"transform": [
+				1.0437,
+				0.0,
+				0.0,
+				0.0,
+				1.0437,
+				0.0,
+				0.0,
+				0.0,
+				1.0437,
+				0.2,
+				0.5671,
+				-0.6
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.625975965328113,
+			"id": "java_fern",
+			"look_seed": 48719,
+			"morph": 1,
+			"transform": [
+				0.9524,
+				0.0,
+				0.0,
+				0.0,
+				0.9524,
+				0.0,
+				0.0,
+				0.0,
+				0.9524,
+				5.0,
+				0.5043,
+				0.4
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.529033003927708,
+			"id": "cryptocoryne",
+			"look_seed": 600548,
+			"morph": 1,
+			"transform": [
+				1.0979,
+				0.0,
+				0.0,
+				0.0,
+				1.0979,
+				0.0,
+				0.0,
+				0.0,
+				1.0979,
+				-5.0,
+				0.4325,
+				1.4
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.525905525599044,
+			"id": "cryptocoryne",
+			"look_seed": 845030,
+			"morph": 1,
+			"transform": [
+				0.8705,
+				0.0,
+				0.0,
+				0.0,
+				0.8705,
+				0.0,
+				0.0,
+				0.0,
+				0.8705,
+				-3.8,
+				0.445,
+				2.2
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.465507786851489,
+			"id": "anubias",
+			"look_seed": 441917,
+			"morph": 0,
+			"transform": [
+				1.056,
+				0.0,
+				0.0,
+				0.0,
+				1.056,
+				0.0,
+				0.0,
+				0.0,
+				1.056,
+				3.0,
+				0.3913,
+				1.8
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.566191668993952,
+			"id": "clay_pot",
+			"look_seed": 793623,
+			"morph": 0,
+			"transform": [
+				-0.5796,
+				0.0,
+				-0.7963,
+				0.0,
+				0.985,
+				0.0,
+				0.7963,
+				0.0,
+				-0.5796,
+				6.8,
+				0.5084,
+				2.0
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.515616566837821,
+			"id": "round_rock",
+			"look_seed": 729120,
+			"morph": 1,
+			"transform": [
+				0.8812,
+				0.0,
+				0.0,
+				0.0,
+				0.8812,
+				0.0,
+				0.0,
+				0.0,
+				0.8812,
+				-1.4,
+				0.4329,
+				2.2
+			],
+			"variant": 0
+		}
+	],
+	"description": "Still, tea-colored water in spirit: angelfish over tangled roots, tetras below, and a pleco in the pot.",
+	"fish": [
+		{
+			"heading": [
+				0.692,
+				0.3026,
+				0.6554
+			],
+			"look_seed": 658716,
+			"morph": 0,
+			"position": [
+				-3.3615,
+				4.4135,
+				0.8166
+			],
+			"species": "angelfish"
+		},
+		{
+			"heading": [
+				0.8939,
+				0.3818,
+				0.2347
+			],
+			"look_seed": 916999,
+			"morph": 0,
+			"position": [
+				-2.1034,
+				3.3327,
+				-0.2812
+			],
+			"species": "angelfish"
+		},
+		{
+			"heading": [
+				-0.6247,
+				0.4226,
+				-0.6566
+			],
+			"look_seed": 664718,
+			"morph": 0,
+			"position": [
+				-0.326,
+				3.6474,
+				0.2666
+			],
+			"species": "angelfish"
+		},
+		{
+			"heading": [
+				0.9627,
+				0.0507,
+				0.2658
+			],
+			"look_seed": 226402,
+			"morph": 0,
+			"position": [
+				-3.1969,
+				4.7484,
+				-0.857
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9859,
+				0.1492,
+				-0.0757
+			],
+			"look_seed": 398569,
+			"morph": 0,
+			"position": [
+				5.6377,
+				4.5406,
+				-1.6166
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				-0.8973,
+				-0.4331,
+				-0.0859
+			],
+			"look_seed": 786181,
+			"morph": 0,
+			"position": [
+				7.4902,
+				2.8367,
+				-2.6717
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.8099,
+				-0.5465,
+				0.2131
+			],
+			"look_seed": 212612,
+			"morph": 0,
+			"position": [
+				1.2208,
+				4.391,
+				-0.1845
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.7962,
+				-0.5736,
+				0.1925
+			],
+			"look_seed": 750753,
+			"morph": 0,
+			"position": [
+				-0.5634,
+				3.0465,
+				0.4614
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9615,
+				0.0593,
+				0.2685
+			],
+			"look_seed": 646232,
+			"morph": 0,
+			"position": [
+				-2.3296,
+				4.7099,
+				-0.6974
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				-0.6723,
+				-0.5736,
+				-0.4681
+			],
+			"look_seed": 621733,
+			"morph": 0,
+			"position": [
+				7.3381,
+				3.1531,
+				-2.5051
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9865,
+				0.1585,
+				-0.0414
+			],
+			"look_seed": 655502,
+			"morph": 0,
+			"position": [
+				5.8464,
+				4.0885,
+				-1.5306
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				-0.2351,
+				-0.5736,
+				-0.7847
+			],
+			"look_seed": 496859,
+			"morph": 0,
+			"position": [
+				7.6409,
+				3.3679,
+				-2.3346
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9676,
+				0.1038,
+				0.2302
+			],
+			"look_seed": 527276,
+			"morph": 0,
+			"position": [
+				-2.9451,
+				4.3475,
+				-0.738
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9831,
+				0.1551,
+				-0.0969
+			],
+			"look_seed": 806382,
+			"morph": 0,
+			"position": [
+				5.5206,
+				4.1506,
+				-1.8844
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.8226,
+				-0.5113,
+				0.2486
+			],
+			"look_seed": 993282,
+			"morph": 0,
+			"position": [
+				0.9291,
+				3.9525,
+				-0.129
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.6001,
+				-0.5736,
+				-0.5576
+			],
+			"look_seed": 434731,
+			"morph": 0,
+			"position": [
+				7.9029,
+				3.7454,
+				-2.5288
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9233,
+				0.0236,
+				0.3833
+			],
+			"look_seed": 601962,
+			"morph": 0,
+			"position": [
+				-1.3265,
+				4.6251,
+				-0.7234
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.5588,
+				-0.3875,
+				0.7332
+			],
+			"look_seed": 635788,
+			"morph": 0,
+			"position": [
+				2.2215,
+				3.0175,
+				-0.6071
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.5826,
+				-0.5736,
+				-0.5759
+			],
+			"look_seed": 703742,
+			"morph": 0,
+			"position": [
+				8.1602,
+				3.7256,
+				-2.2655
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				-0.8141,
+				-0.5005,
+				0.2944
+			],
+			"look_seed": 659749,
+			"morph": 0,
+			"position": [
+				7.5486,
+				3.8896,
+				-2.6186
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.9395,
+				0.0693,
+				0.3353
+			],
+			"look_seed": 184534,
+			"morph": 0,
+			"position": [
+				-1.7302,
+				4.7539,
+				-0.4694
+			],
+			"species": "neon_tetra"
+		},
+		{
+			"heading": [
+				0.793,
+				-0.5736,
+				0.2052
+			],
+			"look_seed": 439397,
+			"morph": 0,
+			"position": [
+				0.5668,
+				3.6903,
+				1.8927
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				-0.9909,
+				-0.126,
+				-0.0477
+			],
+			"look_seed": 391798,
+			"morph": 0,
+			"position": [
+				2.6083,
+				4.1094,
+				0.6831
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				-0.9237,
+				0.2334,
+				0.3038
+			],
+			"look_seed": 458957,
+			"morph": 0,
+			"position": [
+				2.1378,
+				3.3953,
+				-0.8414
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				-0.7925,
+				0.5736,
+				0.2074
+			],
+			"look_seed": 442672,
+			"morph": 0,
+			"position": [
+				-0.0162,
+				3.3071,
+				2.332
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				-0.9311,
+				0.1628,
+				0.3264
+			],
+			"look_seed": 179164,
+			"morph": 0,
+			"position": [
+				1.8733,
+				3.3623,
+				-0.3747
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				-0.9295,
+				0.1906,
+				0.3159
+			],
+			"look_seed": 362060,
+			"morph": 0,
+			"position": [
+				1.0351,
+				3.3698,
+				-0.3081
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				-0.9219,
+				0.1616,
+				0.352
+			],
+			"look_seed": 270008,
+			"morph": 0,
+			"position": [
+				2.5711,
+				3.197,
+				-0.8821
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				-0.7946,
+				0.5736,
+				0.1992
+			],
+			"look_seed": 755595,
+			"morph": 0,
+			"position": [
+				-0.1201,
+				3.3976,
+				1.9887
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				0.9958,
+				-0.0816,
+				-0.0422
+			],
+			"look_seed": 248735,
+			"morph": 0,
+			"position": [
+				-2.0249,
+				4.4013,
+				1.4884
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				0.9958,
+				-0.0878,
+				0.0267
+			],
+			"look_seed": 722118,
+			"morph": 0,
+			"position": [
+				-2.0709,
+				4.3683,
+				1.8876
+			],
+			"species": "glowlight_tetra"
+		},
+		{
+			"heading": [
+				0.9941,
+				0.0161,
+				0.1076
+			],
+			"look_seed": 938889,
+			"morph": 3,
+			"position": [
+				2.9472,
+				1.5779,
+				0.5575
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				0.9871,
+				0.03,
+				0.1574
+			],
+			"look_seed": 718815,
+			"morph": 3,
+			"position": [
+				4.3301,
+				1.6355,
+				0.2973
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				-0.8265,
+				-0.0436,
+				0.5612
+			],
+			"look_seed": 853800,
+			"morph": 3,
+			"position": [
+				5.4412,
+				1.7924,
+				-1.3775
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				0.9856,
+				-0.0733,
+				0.1525
+			],
+			"look_seed": 388398,
+			"morph": 3,
+			"position": [
+				4.4643,
+				1.575,
+				0.8786
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				-0.953,
+				-0.0402,
+				0.3003
+			],
+			"look_seed": 107039,
+			"morph": 3,
+			"position": [
+				6.3612,
+				1.8041,
+				-1.449
+			],
+			"species": "corydoras"
+		},
+		{
+			"heading": [
+				0.9796,
+				0.0353,
+				-0.1976
+			],
+			"look_seed": 263913,
+			"morph": 0,
+			"position": [
+				-0.4115,
+				1.8048,
+				1.0417
+			],
+			"species": "bristlenose_pleco"
+		}
+	],
+	"format": 1,
+	"name": "Amazon Blackwater",
+	"order": 3,
+	"saved_at": 0,
+	"tank": {
+		"current": 0.0,
+		"custom_size": [
+			12.0,
+			6.0,
+			5.0
+		],
+		"preset": "LARGE",
+		"substrate_seed": 7
+	}
+}

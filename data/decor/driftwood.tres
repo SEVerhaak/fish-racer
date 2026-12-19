@@ -1,6 +1,38 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Dark"
+weight = 1
+mottle_color = Color(0.3, 0.2, 0.13, 0.8)
+mottle_scale = 3
+mottle_amount = 0.4
+dot_color = Color(0.2, 0.13, 0.08, 0.8)
+dot_density = 4
+dot_size = 0.1
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Bleached"
+weight = 0.6
+primary_color = Color(0.72, 0.66, 0.56, 1)
+secondary_color = Color(0.82, 0.76, 0.66, 1)
+mottle_color = Color(0.6, 0.54, 0.45, 0.8)
+mottle_scale = 3
+mottle_amount = 0.4
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Mopani"
+weight = 0.7
+primary_color = Color(0.3, 0.2, 0.12, 1)
+mottle_color = Color(0.66, 0.5, 0.32, 1)
+mottle_scale = 1.6
+mottle_amount = 0.45
+sheen = 0.45
 
 [resource]
 script = ExtResource("1_item")
@@ -8,15 +40,14 @@ id = "driftwood"
 display_name = "Driftwood"
 category = 0
 shape = 2
-size = Vector3(4.0, 2.6, 1.6)
+size = Vector3(4, 2.6, 1.6)
 primary_color = Color(0.42, 0.3, 0.2, 1)
 secondary_color = Color(0.58, 0.45, 0.32, 1)
-variants = 3
+variants = 4
 scale_variation = 0.12
 sink = 0.05
-sway = 0.0
-solid = true
-hideable = true
 collision = 1
+hideable = true
 hide_spot = Vector3(0, 0.8, 0.55)
 hide_radius = 0.9
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2")])

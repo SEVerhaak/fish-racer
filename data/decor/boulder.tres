@@ -1,6 +1,39 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Granite"
+weight = 1
+dot_color = Color(0.08, 0.08, 0.09, 1)
+dot_density = 7
+dot_size = 0.12
+dot2_color = Color(0.82, 0.8, 0.76, 1)
+dot2_density = 9
+dot2_size = 0.12
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Mossy"
+weight = 1
+primary_color = Color(0.4, 0.4, 0.38, 1)
+moss_color = Color(0.22, 0.42, 0.16, 1)
+moss_amount = 0.7
+moss_scale = 1.6
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Red Granite"
+weight = 0.6
+primary_color = Color(0.55, 0.38, 0.33, 1)
+dot_color = Color(0.07, 0.06, 0.06, 1)
+dot_density = 8
+dot_size = 0.13
+dot2_color = Color(0.8, 0.6, 0.55, 1)
+dot2_density = 10
+dot2_size = 0.14
 
 [resource]
 script = ExtResource("1_item")
@@ -11,9 +44,7 @@ shape = 0
 size = Vector3(2.8, 2.2, 2.3)
 primary_color = Color(0.45, 0.43, 0.42, 1)
 secondary_color = Color(0.33, 0.47, 0.24, 1)
-variants = 3
-scale_variation = 0.12
+variants = 4
+scale_variation = 0.15
 sink = 0.12
-sway = 0.0
-solid = true
-hideable = false
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2")])

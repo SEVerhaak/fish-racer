@@ -1,0 +1,702 @@
+{
+	"decor": [
+		{
+			"base_floor": 0.737717040316227,
+			"id": "rock_arch",
+			"look_seed": 508914,
+			"morph": 0,
+			"transform": [
+				0.9585,
+				0.0,
+				-0.0962,
+				0.0,
+				0.9634,
+				0.0,
+				0.0962,
+				0.0,
+				0.9585,
+				-2.8,
+				0.6072,
+				-1.0
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.853305563940738,
+			"id": "slate_stack",
+			"look_seed": 74369,
+			"morph": 0,
+			"transform": [
+				1.0755,
+				0.0,
+				0.3327,
+				0.0,
+				1.1258,
+				0.0,
+				-0.3327,
+				0.0,
+				1.0755,
+				3.2,
+				0.7755,
+				-1.2
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.565274006500385,
+			"id": "lava_rock",
+			"look_seed": 578372,
+			"morph": 0,
+			"transform": [
+				0.8534,
+				0.0,
+				-0.5838,
+				0.0,
+				1.034,
+				0.0,
+				0.5838,
+				0.0,
+				0.8534,
+				0.4,
+				0.4661,
+				0.4
+			],
+			"variant": 4
+		},
+		{
+			"base_floor": 0.561668838508922,
+			"id": "lava_rock",
+			"look_seed": 347732,
+			"morph": 1,
+			"transform": [
+				0.1924,
+				0.0,
+				-1.1155,
+				0.0,
+				1.1319,
+				0.0,
+				1.1155,
+				0.0,
+				0.1924,
+				4.6,
+				0.4518,
+				1.0
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.565697770186517,
+			"id": "round_rock",
+			"look_seed": 652498,
+			"morph": 2,
+			"transform": [
+				1.0528,
+				0.0,
+				0.0,
+				0.0,
+				1.0528,
+				0.0,
+				0.0,
+				0.0,
+				1.0528,
+				-5.0,
+				0.4558,
+				1.2
+			],
+			"variant": 4
+		},
+		{
+			"base_floor": 0.958562703701659,
+			"id": "cabomba",
+			"look_seed": 322039,
+			"morph": 0,
+			"transform": [
+				0.8627,
+				0.0,
+				0.0,
+				0.0,
+				0.8627,
+				0.0,
+				0.0,
+				0.0,
+				0.8627,
+				-4.8,
+				0.7617,
+				-1.5
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.840898626608853,
+			"id": "cabomba",
+			"look_seed": 782426,
+			"morph": 0,
+			"transform": [
+				0.7165,
+				0.0,
+				-0.7377,
+				0.0,
+				1.0284,
+				0.0,
+				0.7377,
+				0.0,
+				0.7165,
+				5.0722,
+				0.6029,
+				-1.5956
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.856746017891905,
+			"id": "cabomba",
+			"look_seed": 616024,
+			"morph": 1,
+			"transform": [
+				0.9108,
+				0.0,
+				0.0,
+				0.0,
+				0.9108,
+				0.0,
+				0.0,
+				0.0,
+				0.9108,
+				4.6,
+				0.6273,
+				-1.6
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.528290358440988,
+			"id": "anubias",
+			"look_seed": 659960,
+			"morph": 0,
+			"transform": [
+				0.8985,
+				0.0,
+				0.0,
+				0.0,
+				0.8985,
+				0.0,
+				0.0,
+				0.0,
+				0.8985,
+				1.4,
+				0.4637,
+				1.2
+			],
+			"variant": 1
+		},
+		{
+			"base_floor": 0.505861040513622,
+			"id": "pebble_pile",
+			"look_seed": 893664,
+			"morph": 2,
+			"transform": [
+				0.9714,
+				0.0,
+				0.0,
+				0.0,
+				0.9714,
+				0.0,
+				0.0,
+				0.0,
+				0.9714,
+				-1.0,
+				0.4894,
+				1.7
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 1.06218290328979,
+			"id": "air_stone",
+			"look_seed": 530899,
+			"morph": 0,
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				0.0,
+				0.0,
+				0.0,
+				1.0,
+				2.0,
+				1.0187,
+				-2.0
+			],
+			"variant": 0
+		}
+	],
+	"description": "Strong flow over rocks and an arch: tiger barbs, danios and white clouds racing, kuhli loaches below.",
+	"fish": [
+		{
+			"heading": [
+				-0.6607,
+				0.5736,
+				-0.4842
+			],
+			"look_seed": 979095,
+			"morph": 0,
+			"position": [
+				-2.8324,
+				3.4336,
+				0.2692
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				-0.5859,
+				0.5736,
+				-0.5725
+			],
+			"look_seed": 712971,
+			"morph": 0,
+			"position": [
+				-3.3892,
+				3.3252,
+				-0.0874
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				0.9994,
+				0.0284,
+				0.0195
+			],
+			"look_seed": 180386,
+			"morph": 0,
+			"position": [
+				-2.9977,
+				2.0758,
+				-1.3392
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				0.9081,
+				0.3855,
+				-0.1634
+			],
+			"look_seed": 878477,
+			"morph": 0,
+			"position": [
+				-2.5325,
+				3.7412,
+				-0.4864
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				-0.4479,
+				0.5079,
+				-0.7358
+			],
+			"look_seed": 802656,
+			"morph": 0,
+			"position": [
+				-3.967,
+				3.9267,
+				-0.0859
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				0.9501,
+				0.2224,
+				-0.2187
+			],
+			"look_seed": 67687,
+			"morph": 2,
+			"position": [
+				-2.596,
+				3.0476,
+				-0.4935
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				0.8051,
+				0.5544,
+				-0.2107
+			],
+			"look_seed": 880886,
+			"morph": 0,
+			"position": [
+				-2.0946,
+				3.2941,
+				-0.0483
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				-0.5681,
+				0.5736,
+				-0.5902
+			],
+			"look_seed": 137271,
+			"morph": 0,
+			"position": [
+				-3.1312,
+				2.8878,
+				0.2119
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				-0.7779,
+				0.5736,
+				0.2568
+			],
+			"look_seed": 805762,
+			"morph": 2,
+			"position": [
+				-2.994,
+				3.4908,
+				0.0296
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				0.9721,
+				0.1263,
+				0.1978
+			],
+			"look_seed": 237531,
+			"morph": 1,
+			"position": [
+				-3.3954,
+				3.1526,
+				-0.7071
+			],
+			"species": "tiger_barb"
+		},
+		{
+			"heading": [
+				0.9372,
+				-0.331,
+				-0.1096
+			],
+			"look_seed": 266279,
+			"morph": 0,
+			"position": [
+				-0.451,
+				3.7835,
+				0.1552
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				-0.4485,
+				0.4267,
+				0.7854
+			],
+			"look_seed": 469799,
+			"morph": 2,
+			"position": [
+				-3.2281,
+				3.6291,
+				0.8813
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				0.9225,
+				-0.3831,
+				-0.048
+			],
+			"look_seed": 754846,
+			"morph": 1,
+			"position": [
+				1.1753,
+				3.8963,
+				0.261
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				0.9776,
+				-0.195,
+				-0.0795
+			],
+			"look_seed": 490112,
+			"morph": 2,
+			"position": [
+				-1.2245,
+				3.7869,
+				0.6882
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				0.936,
+				-0.3271,
+				-0.1296
+			],
+			"look_seed": 44685,
+			"morph": 1,
+			"position": [
+				-0.545,
+				3.8258,
+				0.719
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				0.9416,
+				-0.3163,
+				-0.1157
+			],
+			"look_seed": 481286,
+			"morph": 0,
+			"position": [
+				-0.043,
+				3.4043,
+				0.5172
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				0.9919,
+				-0.0718,
+				-0.1046
+			],
+			"look_seed": 957812,
+			"morph": 1,
+			"position": [
+				-0.05,
+				4.0712,
+				0.5268
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				-0.36,
+				-0.5736,
+				0.7358
+			],
+			"look_seed": 228510,
+			"morph": 0,
+			"position": [
+				-2.9164,
+				3.8432,
+				0.6832
+			],
+			"species": "zebra_danio"
+		},
+		{
+			"heading": [
+				-0.9914,
+				-0.072,
+				-0.1089
+			],
+			"look_seed": 155623,
+			"morph": 0,
+			"position": [
+				-2.3376,
+				2.8692,
+				-1.3658
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				-0.999,
+				0.0071,
+				-0.0432
+			],
+			"look_seed": 127661,
+			"morph": 0,
+			"position": [
+				-2.7742,
+				3.0288,
+				-1.0917
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				0.8102,
+				0.5736,
+				-0.1211
+			],
+			"look_seed": 619403,
+			"morph": 0,
+			"position": [
+				-1.5336,
+				3.2852,
+				-1.1839
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				0.7493,
+				-0.011,
+				-0.6621
+			],
+			"look_seed": 438618,
+			"morph": 0,
+			"position": [
+				-2.8895,
+				2.8418,
+				-0.2041
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				0.8804,
+				0.0253,
+				-0.4735
+			],
+			"look_seed": 216825,
+			"morph": 0,
+			"position": [
+				-2.1299,
+				3.2446,
+				-0.8652
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				0.8672,
+				-0.2561,
+				-0.427
+			],
+			"look_seed": 330724,
+			"morph": 0,
+			"position": [
+				-1.6835,
+				2.7141,
+				-0.8148
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				-0.8206,
+				0.5242,
+				-0.2278
+			],
+			"look_seed": 538506,
+			"morph": 0,
+			"position": [
+				-1.9022,
+				3.1689,
+				-0.8053
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				0.7945,
+				-0.4468,
+				-0.4112
+			],
+			"look_seed": 473201,
+			"morph": 0,
+			"position": [
+				-3.337,
+				3.7452,
+				-0.6155
+			],
+			"species": "white_cloud_minnow"
+		},
+		{
+			"heading": [
+				0.9728,
+				0.0417,
+				0.228
+			],
+			"look_seed": 222107,
+			"morph": 0,
+			"position": [
+				0.301,
+				1.6242,
+				-0.307
+			],
+			"species": "kuhli_loach"
+		},
+		{
+			"heading": [
+				0.9639,
+				0.049,
+				-0.2617
+			],
+			"look_seed": 346665,
+			"morph": 0,
+			"position": [
+				-1.0585,
+				1.5155,
+				-0.1869
+			],
+			"species": "kuhli_loach"
+		},
+		{
+			"heading": [
+				0.9107,
+				-0.342,
+				0.2318
+			],
+			"look_seed": 527073,
+			"morph": 0,
+			"position": [
+				1.8201,
+				2.8922,
+				-0.8311
+			],
+			"species": "kuhli_loach"
+		},
+		{
+			"heading": [
+				0.9999,
+				0.0003,
+				-0.0147
+			],
+			"look_seed": 610762,
+			"morph": 0,
+			"position": [
+				-1.629,
+				1.5311,
+				0.4762
+			],
+			"species": "kuhli_loach"
+		}
+	],
+	"format": 1,
+	"name": "River Rapids",
+	"order": 5,
+	"saved_at": 0,
+	"tank": {
+		"current": 0.8,
+		"custom_size": [
+			12.0,
+			6.0,
+			5.0
+		],
+		"preset": "MEDIUM",
+		"substrate_seed": 7
+	}
+}

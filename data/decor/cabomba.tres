@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DecorItem" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Green"
+weight = 1
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Red"
+weight = 0.6
+primary_color = Color(0.7, 0.3, 0.38, 1)
+secondary_color = Color(0.4, 0.3, 0.2, 1)
+
+[resource]
+script = ExtResource("1_item")
+id = "cabomba"
+display_name = "Cabomba"
+category = 1
+shape = 19
+size = Vector3(1, 3.2, 1)
+primary_color = Color(0.5, 0.82, 0.3, 1)
+secondary_color = Color(0.25, 0.5, 0.18, 1)
+variants = 4
+scale_variation = 0.15
+sway = 0.3
+solid = false
+hideable = true
+hide_spot = Vector3(0, 1, 0)
+hide_radius = 0.3
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1")])

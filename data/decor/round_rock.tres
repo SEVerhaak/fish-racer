@@ -1,6 +1,47 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "River Grey"
+weight = 1
+dot2_color = Color(0.38, 0.37, 0.35, 0.8)
+dot2_density = 16
+dot2_size = 0.12
+sheen = 0.4
+
+[sub_resource type="Resource" id="Pattern_1"]
+script = ExtResource("2_pattern")
+morph_name = "Sandstone"
+weight = 0.7
+primary_color = Color(0.66, 0.52, 0.36, 1)
+strata_color = Color(0.55, 0.4, 0.27, 0.7)
+strata_spacing = 0.18
+strata_width = 0.3
+
+[sub_resource type="Resource" id="Pattern_2"]
+script = ExtResource("2_pattern")
+morph_name = "Basalt"
+weight = 0.6
+primary_color = Color(0.2, 0.2, 0.22, 1)
+dot2_color = Color(0.32, 0.32, 0.34, 0.8)
+dot2_density = 20
+dot2_size = 0.1
+sheen = 0.5
+
+[sub_resource type="Resource" id="Pattern_3"]
+script = ExtResource("2_pattern")
+morph_name = "Speckled"
+weight = 0.6
+primary_color = Color(0.62, 0.6, 0.56, 1)
+dot_color = Color(0.12, 0.12, 0.12, 1)
+dot_density = 9
+dot_size = 0.12
+dot2_color = Color(0.78, 0.6, 0.55, 1)
+dot2_density = 12
+dot2_size = 0.12
 
 [resource]
 script = ExtResource("1_item")
@@ -8,12 +49,11 @@ id = "round_rock"
 display_name = "Round Rock"
 category = 0
 shape = 0
-size = Vector3(1.3, 1.0, 1.2)
+size = Vector3(1.3, 1, 1.2)
 primary_color = Color(0.52, 0.5, 0.47, 1)
 secondary_color = Color(0.35, 0.5, 0.25, 1)
-variants = 4
-scale_variation = 0.2
+variants = 5
+scale_variation = 0.25
 sink = 0.1
-sway = 0.0
-solid = true
-hideable = false
+bumpiness = 0.35
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0"), SubResource("Pattern_1"), SubResource("Pattern_2"), SubResource("Pattern_3")])

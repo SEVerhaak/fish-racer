@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/tank/tank.tscn" id="2_tank"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scripts/fish_view/fish_view.gd" id="12_fish_view"]
 [ext_resource type="Script" path="res://scripts/world/water_atmosphere.gd" id="13_atmosphere"]
 [ext_resource type="Script" path="res://scripts/save/save_manager.gd" id="14_save"]
+[ext_resource type="Script" path="res://scripts/audio/sound_manager.gd" id="15_sound"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -114,3 +115,11 @@ catalog = ExtResource("11_catalog")
 icon_renderer = NodePath("../../IconRenderer")
 
 save_manager = NodePath("../../SaveManager")
+
+[node name="Sound" type="Node" parent="." node_paths=PackedStringArray("build_controller", "build_ui", "fish_view", "decor_manager", "water_atmosphere")]
+script = ExtResource("15_sound")
+build_controller = NodePath("../BuildController")
+build_ui = NodePath("../UI/BuildUI")
+fish_view = NodePath("../FishView")
+decor_manager = NodePath("../DecorManager")
+water_atmosphere = NodePath("../WaterAtmosphere")

@@ -8,6 +8,8 @@ extends Control
 ## and camera keys are off (see modal_changed), so typing a name is safe.
 
 signal modal_changed(open: bool)
+## Any button was pressed, for the click sound.
+signal clicked
 
 ## Catalog tabs: [title, true for fish or false for decor, group or category].
 const TABS := [
@@ -19,6 +21,8 @@ const TABS := [
 	["Plants", false, DecorItem.Category.PLANT],
 	["Ornaments", false, DecorItem.Category.ORNAMENT],
 ]
+## Water flow choices: name and Tank.current_strength.
+const FLOW_LEVELS := [["Still", 0.0], ["Gentle", 0.35], ["Strong", 0.8]]
 ## Widest the item row gets before it scrolls sideways.
 const MAX_ROW_WIDTH := 1180.0
 const ITEM_WIDTH := 100.0
@@ -43,7 +47,8 @@ var _item_row: HBoxContainer
 var _item_scroll: ScrollContainer
 var _morph_row: HBoxContainer
 var _morph_buttons: Array[Button] = []
-var _morph_species: FishSpecies
+var _morph_item: Resource
+var _flow_picker: OptionButton
 var _hint: Label
 var _size_picker: OptionButton
 var _fish_count: Label
@@ -69,12 +74,17 @@ func _ready() -> void:
 	fish_manager.population_changed.connect(_refresh_counts)
 	decor_manager.changed.connect(_refresh_counts)
 	tank.rebuilt.connect(_refresh_counts)
+	tank.current_changed.connect(_refresh_counts)
 	save_manager.loaded.connect(func(save_name: String) -> void:
 		_refresh_name()
 		if not save_name.is_empty():
 			_show_toast("Opened “%s”" % save_name))
 	_build_toast()
 	_refresh_name()
+
+	# The controls, once, on the very first launch.
+	if GameSettings.current().persist and not GameSettings.current().help_seen:
+		open_help.call_deferred()
 
 	_render_icons()
 	_show_tab(0)
@@ -115,6 +125,16 @@ func _build_top_bar() -> void:
 		tank.preset = _size_picker.get_item_id(index) as Tank.Preset)
 	row.add_child(_size_picker)
 
+	row.add_child(_label("Flow"))
+	_flow_picker = OptionButton.new()
+	_flow_picker.focus_mode = FOCUS_NONE
+	_flow_picker.tooltip_text = "How hard the water flows: plants lean and wave with it"
+	for entry in FLOW_LEVELS:
+		_flow_picker.add_item(entry[0])
+	_flow_picker.item_selected.connect(func(index: int) -> void:
+		tank.current_strength = FLOW_LEVELS[index][1])
+	row.add_child(_flow_picker)
+
 	row.add_child(VSeparator.new())
 	_fish_count = _label("")
 	row.add_child(_fish_count)
@@ -128,6 +148,14 @@ func _build_top_bar() -> void:
 	_redo_button = _button("Redo", "Ctrl / Cmd + Shift + Z")
 	_redo_button.pressed.connect(controller.redo)
 	row.add_child(_redo_button)
+	row.add_child(VSeparator.new())
+
+	var settings_button := _button("Settings", "Graphics quality and sound")
+	settings_button.pressed.connect(_open_settings_dialog)
+	row.add_child(settings_button)
+	var help_button := _button("Help", "Controls (H)")
+	help_button.pressed.connect(open_help)
+	row.add_child(help_button)
 
 
 func _build_camera_help() -> void:
@@ -269,24 +297,25 @@ func _refresh_state() -> void:
 	_refresh_morphs()
 
 
-## Shows a row of color forms while placing a species that has several.
+## Shows a row of color forms while placing a fish or decoration that has several.
 func _refresh_morphs() -> void:
-	var species := controller.active_item as FishSpecies if controller.mode == BuildController.Mode.PLACING else null
-	if species == null or species.patterns.size() < 2:
+	var item: Resource = controller.active_item if controller.mode == BuildController.Mode.PLACING else null
+	var patterns: Array = item.patterns if item is FishSpecies or item is DecorItem else []
+	if patterns.size() < 2:
 		_morph_row.get_parent().visible = false
-		_morph_species = null
+		_morph_item = null
 		return
-	if species != _morph_species:
-		_morph_species = species
+	if item != _morph_item:
+		_morph_item = item
 		for child in _morph_row.get_children():
 			child.queue_free()
 		_morph_buttons.clear()
 		_morph_row.add_child(_label("Color:", 14))
 		var names := ["Mixed"]
-		for p in species.patterns:
+		for p in patterns:
 			names.append(p.morph_name)
 		for i in names.size():
-			var button := _button(names[i], "Every fish picks its own color form" if i == 0 else "")
+			var button := _button(names[i], "Each one picks its own color form" if i == 0 else "")
 			button.toggle_mode = true
 			button.add_theme_font_size_override("font_size", 14)
 			button.pressed.connect(func() -> void:
@@ -308,6 +337,11 @@ func _refresh_counts() -> void:
 	_fish_count.text = "Fish: %d" % fish_manager.get_count()
 	_decor_count.text = "Decor: %d" % decor_manager.get_count()
 	_size_picker.select(_size_picker.get_item_index(tank.preset))
+	var nearest := 0
+	for i in FLOW_LEVELS.size():
+		if absf(FLOW_LEVELS[i][1] - tank.current_strength) < absf(FLOW_LEVELS[nearest][1] - tank.current_strength):
+			nearest = i
+	_flow_picker.select(nearest)
 
 
 func _refresh_name() -> void:
@@ -363,22 +397,60 @@ func _open_save_dialog() -> void:
 func _open_load_dialog() -> void:
 	var box := _dialog("Open aquarium")
 	var saves := save_manager.list_saves()
+	var samples := save_manager.list_samples()
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(520, clampi(saves.size() * 58 + samples.size() * 78 + 90, 160, 470))
+	box.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 6)
+	scroll.add_child(list)
+	list.add_child(_section_label("Your aquariums"))
 	if saves.is_empty():
-		var empty := _label("No saved aquariums yet. Use Save to keep this one.", 14)
-		empty.modulate = Color(1, 1, 1, 0.8)
-		box.add_child(empty)
-	else:
-		var scroll := ScrollContainer.new()
-		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		scroll.custom_minimum_size = Vector2(440, mini(saves.size(), 5) * 58)
-		box.add_child(scroll)
-		var list := VBoxContainer.new()
-		list.size_flags_horizontal = SIZE_EXPAND_FILL
-		list.add_theme_constant_override("separation", 6)
-		scroll.add_child(list)
-		for entry in saves:
-			list.add_child(_save_row(entry))
+		var empty := _label("No saved aquariums yet. Use Save to keep this one.", 13)
+		empty.modulate = Color(1, 1, 1, 0.7)
+		list.add_child(empty)
+	for entry in saves:
+		list.add_child(_save_row(entry))
+	if not samples.is_empty():
+		list.add_child(_section_label("Sample tanks"))
+		for entry in samples:
+			list.add_child(_sample_row(entry))
 	_dialog_buttons(box)
+
+
+func _section_label(text: String) -> Label:
+	var label := _label(text, 13)
+	label.modulate = Color(0.75, 0.9, 1.0, 0.9)
+	label.uppercase = true
+	return label
+
+
+## A ready-made tank. Opening it replaces this one; save it to keep changes.
+func _sample_row(entry: Dictionary) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var text := VBoxContainer.new()
+	text.size_flags_horizontal = SIZE_EXPAND_FILL
+	text.add_theme_constant_override("separation", 0)
+	text.add_child(_label(entry.name, 16))
+	var about := _label(entry.description, 12)
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	about.custom_minimum_size.x = 380
+	about.modulate = Color(1, 1, 1, 0.75)
+	text.add_child(about)
+	var details := _label("%d fish  ·  %d decorations" % [entry.fish, entry.decor], 12)
+	details.modulate = Color(1, 1, 1, 0.55)
+	text.add_child(details)
+	row.add_child(text)
+	var open := _button("Open", "Replaces the tank you have now. Save first to keep it.")
+	open.size_flags_vertical = SIZE_SHRINK_CENTER
+	open.pressed.connect(func() -> void:
+		_close_dialog()
+		save_manager.load_sample(entry.id))
+	row.add_child(open)
+	return row
 
 
 func _save_row(entry: Dictionary) -> Control:
@@ -472,6 +544,118 @@ func _input(event: InputEvent) -> void:
 	if _modal and event.is_action_pressed("cancel"):
 		_close_dialog()
 		get_viewport().set_input_as_handled()
+	elif visible and not _modal and event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode == KEY_H and not event.ctrl_pressed and not event.meta_pressed:
+		open_help()
+		get_viewport().set_input_as_handled()
+
+
+## Every control in the game, in one panel.
+func open_help() -> void:
+	GameSettings.current().help_seen = true
+	var box := _dialog("How to play")
+	var intro := _label("Build an aquarium: pick fish, rocks and plants from the bar at the bottom and click in the tank to place them.\nThen pick any fish and press Enter to swim as it.", 14)
+	intro.modulate = Color(1, 1, 1, 0.85)
+	box.add_child(intro)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 28)
+	box.add_child(columns)
+	columns.add_child(_help_table("Camera", [
+		["Right-drag  or  Alt + drag", "Orbit"],
+		["Middle-drag  or  Shift + right-drag", "Pan"],
+		["Scroll  or  Q / E", "Zoom"],
+		["W A S D", "Orbit with keys"],
+		["F", "Reset the view"],
+	]))
+	columns.add_child(_help_table("Building", [
+		["Click", "Place, or pick something"],
+		["R  /  Shift + R", "Turn the piece"],
+		["G", "Snap to a grid"],
+		["M", "Move the picked decoration"],
+		["Delete  or  Backspace", "Remove what's picked"],
+		["Ctrl / Cmd + Z,  + Shift", "Undo, redo"],
+		["Esc", "Stop placing"],
+	]))
+	columns.add_child(_help_table("Swimming as a fish", [
+		["Enter  or  double-click a fish", "Swim as it"],
+		["Mouse", "Look around"],
+		["W A S D", "Swim"],
+		["Space / E,  C / Q", "Up, down"],
+		["Shift", "Swim fast"],
+		["V", "First or third person"],
+		["Esc", "Pause, or back to building"],
+	]))
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	box.add_child(buttons)
+	var done := _button("Got it")
+	done.pressed.connect(_close_dialog)
+	buttons.add_child(done)
+
+
+func _help_table(title: String, rows: Array) -> Control:
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 4)
+	column.add_child(_section_label(title))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 3)
+	for r in rows:
+		var key := _label(r[0], 13)
+		key.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6))
+		grid.add_child(key)
+		grid.add_child(_label(r[1], 13))
+	column.add_child(grid)
+	return column
+
+
+func _open_settings_dialog() -> void:
+	var settings := GameSettings.current()
+	var box := _dialog("Settings")
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 10)
+	box.add_child(grid)
+
+	grid.add_child(_label("Graphics"))
+	var quality := OptionButton.new()
+	quality.focus_mode = FOCUS_NONE
+	quality.add_item("High", GameSettings.Quality.HIGH)
+	quality.add_item("Low: faster on slow computers and phones", GameSettings.Quality.LOW)
+	quality.select(quality.get_item_index(settings.quality))
+	quality.item_selected.connect(func(index: int) -> void:
+		settings.quality = quality.get_item_id(index) as GameSettings.Quality)
+	grid.add_child(quality)
+
+	grid.add_child(_label("Sound"))
+	var sound_row := HBoxContainer.new()
+	sound_row.add_theme_constant_override("separation", 10)
+	var on := CheckButton.new()
+	on.focus_mode = FOCUS_NONE
+	on.text = "On"
+	on.button_pressed = not settings.muted
+	on.toggled.connect(func(pressed: bool) -> void: settings.muted = not pressed)
+	sound_row.add_child(on)
+	var slider := HSlider.new()
+	slider.focus_mode = FOCUS_NONE
+	slider.custom_minimum_size.x = 180
+	slider.size_flags_vertical = SIZE_SHRINK_CENTER
+	slider.min_value = 0.0
+	slider.max_value = 1.0
+	slider.step = 0.05
+	slider.value = settings.volume
+	slider.value_changed.connect(func(v: float) -> void: settings.volume = v)
+	sound_row.add_child(slider)
+	grid.add_child(sound_row)
+
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	box.add_child(buttons)
+	var done := _button("Done")
+	done.pressed.connect(_close_dialog)
+	buttons.add_child(done)
 
 
 func _build_toast() -> void:
@@ -531,4 +715,5 @@ func _button(text: String, tooltip := "") -> Button:
 	button.text = text
 	button.tooltip_text = tooltip
 	button.focus_mode = FOCUS_NONE
+	button.pressed.connect(clicked.emit)
 	return button

@@ -11,6 +11,10 @@ signal state_changed
 signal history_changed
 ## The player asked to swim as this fish (Enter, double-click or the button).
 signal swim_requested(fish: Fish)
+## Something the player did, for sounds: add_decor, add_fish, remove_decor,
+## remove_fish, move_decor, undo, redo, blocked (a click where it can't go)
+## or select. `item` is the DecorItem or FishSpecies involved, if any.
+signal acted(kind: StringName, item: Resource)
 
 enum Mode { IDLE, PLACING, MOVING }
 
@@ -30,7 +34,7 @@ const OVERLAP_SHRINK := 0.85
 var mode := Mode.IDLE
 ## The DecorItem or FishSpecies being placed, or the item of the piece being moved.
 var active_item: Resource
-## The color form new fish get, or -1 for a random one each time.
+## The color form new fish and decorations get, or -1 for a random one each time.
 var active_morph := -1
 ## The selected DecorPiece or Fish, or null.
 var selected: Node3D
@@ -60,7 +64,7 @@ var _redo: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	_rng.randomize()
+	_rng = GameRandom.make()
 	_ghost_material = StandardMaterial3D.new()
 	_ghost_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_ghost_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -233,6 +237,7 @@ func undo() -> void:
 	_apply(cmd, true)
 	_redo.append(cmd)
 	history_changed.emit()
+	acted.emit(&"undo", null)
 
 
 func redo() -> void:
@@ -244,6 +249,7 @@ func redo() -> void:
 	_apply(cmd, false)
 	_undo.append(cmd)
 	history_changed.emit()
+	acted.emit(&"redo", null)
 
 
 ## One line telling the player what they can do right now.
@@ -271,13 +277,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not event.alt_pressed:
 			if mode == Mode.IDLE:
-				select(_pick(event.position))
+				var picked := _pick(event.position)
+				select(picked)
+				if picked:
+					acted.emit(&"select", picked.get("item") if picked is DecorPiece else picked.get("species"))
 				if event.double_click:
 					request_swim()
 			else:
 				_update_ghost()
 				if ghost_valid:
 					_commit()
+				elif ghost_visible:
+					acted.emit(&"blocked", active_item)
 			get_viewport().set_input_as_handled()
 		return
 	if not (event is InputEventKey) or not event.pressed:
@@ -456,7 +467,9 @@ func _commit() -> void:
 		if active_item is DecorItem:
 			_execute({"type": "add_decor", "state": {
 				"uid": decor_manager.next_uid(), "item": active_item, "variant": _ghost_variant,
-				"transform": _ghost_transform, "base_floor": _ghost_floor}})
+				"transform": _ghost_transform, "base_floor": _ghost_floor,
+				"morph": active_morph if active_morph >= 0 else (active_item as DecorItem).pick_morph(_rng),
+				"look_seed": _rng.randi() % 1000000}})
 			_reroll_ghost()   # the next one gets its own shape and size
 		elif active_item is FishSpecies:
 			_execute({"type": "add_fish", "state": {
@@ -488,6 +501,13 @@ func _execute(cmd: Dictionary) -> void:
 		_undo.pop_front()
 	_redo.clear()
 	history_changed.emit()
+	var item: Resource = null
+	if cmd.has("state"):
+		item = cmd.state.get("item", cmd.state.get("species"))
+	elif cmd.has("uid"):
+		var piece := decor_manager.find(cmd.uid)
+		item = piece.item if piece else null
+	acted.emit(StringName(cmd.type), item)
 
 
 func _apply(cmd: Dictionary, reverse: bool) -> void:

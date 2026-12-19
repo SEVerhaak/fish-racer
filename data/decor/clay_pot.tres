@@ -1,6 +1,15 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Terracotta"
+weight = 1
+mottle_color = Color(0.62, 0.34, 0.2, 0.6)
+mottle_scale = 3
+mottle_amount = 0.4
 
 [resource]
 script = ExtResource("1_item")
@@ -14,10 +23,9 @@ secondary_color = Color(0.55, 0.3, 0.2, 1)
 variants = 1
 scale_variation = 0.1
 sink = 0.05
-sway = 0.0
-solid = true
-hideable = true
 collision = 1
+hideable = true
 hide_spot = Vector3(0, 0.55, 0.15)
 hide_entry = Vector3(0, 0.55, 1.25)
 hide_radius = 0.15
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0")])

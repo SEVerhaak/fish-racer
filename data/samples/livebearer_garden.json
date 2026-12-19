@@ -1,0 +1,597 @@
+{
+	"decor": [
+		{
+			"base_floor": 0.725389383984436,
+			"id": "sandstone_ledge",
+			"look_seed": 352413,
+			"morph": 0,
+			"transform": [
+				1.0687,
+				0.0,
+				-0.3306,
+				0.0,
+				1.1186,
+				0.0,
+				0.3306,
+				0.0,
+				1.0687,
+				-3.2,
+				0.6592,
+				-0.6
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 1.01412176331482,
+			"id": "stem_plant",
+			"look_seed": 400228,
+			"morph": 0,
+			"transform": [
+				1.0376,
+				0.0,
+				0.0,
+				0.0,
+				1.0376,
+				0.0,
+				0.0,
+				0.0,
+				1.0376,
+				-5.0,
+				0.8169,
+				-1.8
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.91341306107548,
+			"id": "stem_plant",
+			"look_seed": 881932,
+			"morph": 2,
+			"transform": [
+				0.7571,
+				0.0,
+				-0.7795,
+				0.0,
+				1.0866,
+				0.0,
+				0.7795,
+				0.0,
+				0.7571,
+				-3.4621,
+				0.6941,
+				-1.6638
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.893958928632462,
+			"id": "cabomba",
+			"look_seed": 13867,
+			"morph": 0,
+			"transform": [
+				1.0178,
+				0.0,
+				0.0,
+				0.0,
+				1.0178,
+				0.0,
+				0.0,
+				0.0,
+				1.0178,
+				4.6,
+				0.6368,
+				-1.8
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.871614749861469,
+			"id": "cabomba",
+			"look_seed": 90392,
+			"morph": 0,
+			"transform": [
+				0.3128,
+				0.0,
+				-0.8045,
+				0.0,
+				0.8632,
+				0.0,
+				0.8045,
+				0.0,
+				0.3128,
+				3.054,
+				0.6563,
+				-1.2742
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.665892370302728,
+			"id": "vallisneria",
+			"look_seed": 932250,
+			"morph": 1,
+			"transform": [
+				1.0612,
+				0.0,
+				0.0,
+				0.0,
+				1.0612,
+				0.0,
+				0.0,
+				0.0,
+				1.0612,
+				4.4,
+				0.2902,
+				-0.4
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.941769984726776,
+			"id": "java_fern",
+			"look_seed": 727928,
+			"morph": 0,
+			"transform": [
+				0.9988,
+				0.0,
+				0.0,
+				0.0,
+				0.9988,
+				0.0,
+				0.0,
+				0.0,
+				0.9988,
+				0.6,
+				0.8179,
+				-1.5
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.466374834592618,
+			"id": "moss_ball",
+			"look_seed": 966776,
+			"morph": 0,
+			"transform": [
+				0.8003,
+				0.0,
+				0.0,
+				0.0,
+				0.8003,
+				0.0,
+				0.0,
+				0.0,
+				0.8003,
+				1.8,
+				0.4444,
+				1.6
+			],
+			"variant": 0
+		},
+		{
+			"base_floor": 0.452523048265596,
+			"id": "moss_ball",
+			"look_seed": 218419,
+			"morph": 0,
+			"transform": [
+				1.0854,
+				0.0,
+				0.0,
+				0.0,
+				1.0854,
+				0.0,
+				0.0,
+				0.0,
+				1.0854,
+				2.3,
+				0.4233,
+				1.9
+			],
+			"variant": 2
+		},
+		{
+			"base_floor": 0.520906048548746,
+			"id": "grass_tuft",
+			"look_seed": 338466,
+			"morph": 1,
+			"transform": [
+				0.8478,
+				0.0,
+				0.0,
+				0.0,
+				0.8478,
+				0.0,
+				0.0,
+				0.0,
+				0.8478,
+				-0.8,
+				0.4632,
+				1.6
+			],
+			"variant": 3
+		},
+		{
+			"base_floor": 0.665110909031378,
+			"id": "anubias",
+			"look_seed": 127633,
+			"morph": 2,
+			"transform": [
+				0.9418,
+				0.0,
+				0.0,
+				0.0,
+				0.9418,
+				0.0,
+				0.0,
+				0.0,
+				0.9418,
+				2.6,
+				0.5959,
+				-0.2
+			],
+			"variant": 2
+		}
+	],
+	"description": "Guppies, platies, endlers, swordtails and mollies among red stem plants and cabomba. Lots of color.",
+	"fish": [
+		{
+			"heading": [
+				-0.9974,
+				0.055,
+				-0.0461
+			],
+			"look_seed": 559340,
+			"morph": 2,
+			"position": [
+				2.0735,
+				3.965,
+				0.0831
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				-0.9047,
+				0.2126,
+				-0.3692
+			],
+			"look_seed": 333356,
+			"morph": 1,
+			"position": [
+				-2.6124,
+				4.1458,
+				-0.04
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				0.8346,
+				-0.5299,
+				0.1504
+			],
+			"look_seed": 413954,
+			"morph": 3,
+			"position": [
+				4.4298,
+				3.2629,
+				0.4682
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				0.8461,
+				0.257,
+				-0.467
+			],
+			"look_seed": 158636,
+			"morph": 2,
+			"position": [
+				0.7715,
+				3.7716,
+				0.1087
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				0.9752,
+				0.1508,
+				0.1619
+			],
+			"look_seed": 939710,
+			"morph": 2,
+			"position": [
+				2.4214,
+				3.684,
+				0.5414
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				0.9178,
+				0.2676,
+				-0.2933
+			],
+			"look_seed": 779241,
+			"morph": 4,
+			"position": [
+				1.0489,
+				3.5191,
+				-0.4445
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				0.8961,
+				-0.3824,
+				-0.2252
+			],
+			"look_seed": 49113,
+			"morph": 3,
+			"position": [
+				-3.4037,
+				4.2563,
+				0.2183
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				0.9598,
+				0.1837,
+				-0.2123
+			],
+			"look_seed": 526134,
+			"morph": 1,
+			"position": [
+				0.9383,
+				4.1357,
+				-0.2867
+			],
+			"species": "guppy"
+		},
+		{
+			"heading": [
+				-0.7932,
+				0.0516,
+				0.6068
+			],
+			"look_seed": 22366,
+			"morph": 0,
+			"position": [
+				3.4494,
+				4.4227,
+				0.625
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				-0.9933,
+				-0.0282,
+				-0.1122
+			],
+			"look_seed": 940750,
+			"morph": 2,
+			"position": [
+				-0.2762,
+				3.912,
+				-0.7521
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				-0.9833,
+				0.1693,
+				0.0672
+			],
+			"look_seed": 145024,
+			"morph": 1,
+			"position": [
+				-0.36,
+				4.3112,
+				0.0658
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				-0.8378,
+				-0.3483,
+				0.4205
+			],
+			"look_seed": 906342,
+			"morph": 0,
+			"position": [
+				-1.7501,
+				3.6688,
+				-0.4194
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				-0.856,
+				-0.1777,
+				0.4855
+			],
+			"look_seed": 468733,
+			"morph": 0,
+			"position": [
+				1.2993,
+				3.9109,
+				0.1161
+			],
+			"species": "platy"
+		},
+		{
+			"heading": [
+				0.9856,
+				0.1674,
+				0.023
+			],
+			"look_seed": 352855,
+			"morph": 0,
+			"position": [
+				2.2114,
+				4.1737,
+				0.8439
+			],
+			"species": "endler"
+		},
+		{
+			"heading": [
+				0.8618,
+				0.0606,
+				-0.5037
+			],
+			"look_seed": 700374,
+			"morph": 1,
+			"position": [
+				-3.3286,
+				4.5512,
+				-0.0654
+			],
+			"species": "endler"
+		},
+		{
+			"heading": [
+				0.9953,
+				0.0463,
+				0.0846
+			],
+			"look_seed": 137365,
+			"morph": 0,
+			"position": [
+				-3.9185,
+				4.4263,
+				-0.2046
+			],
+			"species": "endler"
+		},
+		{
+			"heading": [
+				0.297,
+				0.0404,
+				-0.954
+			],
+			"look_seed": 630528,
+			"morph": 2,
+			"position": [
+				-4.8933,
+				4.4768,
+				0.4543
+			],
+			"species": "endler"
+		},
+		{
+			"heading": [
+				0.9282,
+				-0.0252,
+				-0.3711
+			],
+			"look_seed": 639665,
+			"morph": 0,
+			"position": [
+				-3.6217,
+				4.4269,
+				1.0598
+			],
+			"species": "endler"
+		},
+		{
+			"heading": [
+				0.9779,
+				0.1668,
+				0.1258
+			],
+			"look_seed": 866639,
+			"morph": 0,
+			"position": [
+				2.9485,
+				4.2509,
+				0.8343
+			],
+			"species": "endler"
+		},
+		{
+			"heading": [
+				0.7683,
+				-0.1826,
+				-0.6135
+			],
+			"look_seed": 493197,
+			"morph": 1,
+			"position": [
+				3.2251,
+				4.3255,
+				0.2804
+			],
+			"species": "swordtail"
+		},
+		{
+			"heading": [
+				0.8376,
+				-0.5299,
+				-0.1328
+			],
+			"look_seed": 966494,
+			"morph": 2,
+			"position": [
+				-0.3871,
+				3.8389,
+				-0.1373
+			],
+			"species": "swordtail"
+		},
+		{
+			"heading": [
+				0.9888,
+				-0.0809,
+				0.1252
+			],
+			"look_seed": 870786,
+			"morph": 3,
+			"position": [
+				-0.0925,
+				3.1912,
+				0.2593
+			],
+			"species": "molly"
+		},
+		{
+			"heading": [
+				0.9311,
+				0.2024,
+				0.3033
+			],
+			"look_seed": 700977,
+			"morph": 0,
+			"position": [
+				2.3292,
+				3.2244,
+				-0.1195
+			],
+			"species": "molly"
+		}
+	],
+	"format": 1,
+	"name": "Livebearer Garden",
+	"order": 4,
+	"saved_at": 0,
+	"tank": {
+		"current": 0.35,
+		"custom_size": [
+			12.0,
+			6.0,
+			5.0
+		],
+		"preset": "MEDIUM",
+		"substrate_seed": 7
+	}
+}

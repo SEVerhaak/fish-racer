@@ -1,6 +1,15 @@
-[gd_resource type="Resource" script_class="DecorItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DecorItem" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/decor/decor_item.gd" id="1_item"]
+[ext_resource type="Script" path="res://scripts/decor/decor_pattern.gd" id="2_pattern"]
+
+[sub_resource type="Resource" id="Pattern_0"]
+script = ExtResource("2_pattern")
+morph_name = "Classic"
+weight = 1
+dot2_color = Color(0.6, 0.56, 0.5, 0.6)
+dot2_density = 14
+dot2_size = 0.12
 
 [resource]
 script = ExtResource("1_item")
@@ -12,8 +21,6 @@ size = Vector3(2.4, 2.6, 1.6)
 primary_color = Color(0.72, 0.68, 0.6, 1)
 secondary_color = Color(0.7, 0.25, 0.18, 1)
 variants = 1
-scale_variation = 0.0
+scale_variation = 0
 sink = 0.03
-sway = 0.0
-solid = true
-hideable = false
+patterns = Array[ExtResource("2_pattern")]([SubResource("Pattern_0")])
